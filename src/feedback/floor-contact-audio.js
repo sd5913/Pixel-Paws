@@ -7,7 +7,10 @@ export function createFloorContactAudio(physics, floorCollider, audio) {
     let touching = false;
     physics.world.contactPair(first, second, manifold => {
       for (let i = 0; i < manifold.numContacts(); i++) {
-        if (manifold.contactDist(i) <= .006) touching = true;
+        // Rapier solves contact at the surfaces' skin distance, before the
+        // underlying meshes intersect. Sound must follow that same contact.
+        const skin = (first.contactSkin?.() ?? 0) + (second.contactSkin?.() ?? 0);
+        if (manifold.contactDist(i) <= .006 + skin) touching = true;
       }
     });
     return touching;

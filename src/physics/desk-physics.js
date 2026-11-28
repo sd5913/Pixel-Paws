@@ -6,6 +6,7 @@ import { createPhysicsBody, syncPhysicsBody } from './physics-body.js';
 import { physicsEvents } from './physics-events.js';
 import { createPencilSpill } from './pencil-holder.js';
 import { SWAT } from '../swat.js';
+import { fitCatCollider, CAT_COLLIDER_CENTER_HEIGHT } from './cat-collider.js';
 
 // Gameplay weight tuning leaves the shared asset definitions unchanged.
 const OBJECT_MASS_MULTIPLIER = 1.6;
@@ -41,6 +42,15 @@ export async function createDeskPhysics(study, player, { events = physicsEvents,
   cat.rigidBody.lockRotations(true, true);
   cat.rigidBody.setGravityScale(0, true);
   cat.rigidBody.enableCcd(true);
+  fitCatCollider(physics, cat.rigidBody, cat.colliders[0]);
+  // The cat's height is fixed; exclude its supporting tabletop so the contact
+  // skin cannot create a horizontal constraint against the surface below it.
+  cat.colliders[0].setCollisionGroups((1 << 16) | 0xffef);
+  for (const { instance, body } of bodies) {
+    if (instance.assetId === 'desk') for (const collider of body.colliders) {
+      collider.setCollisionGroups((16 << 16) | 0xffff);
+    }
+  }
   const dynamic = bodies.filter(entry => entry.instance.physics.bodyType === 'dynamic');
   const spills = dynamic.filter(({ instance }) => instance.assetId === 'pencil-holder')
     .map(({ body }) => createPencilSpill(physics, body));
@@ -79,7 +89,7 @@ export async function createDeskPhysics(study, player, { events = physicsEvents,
   tracked.forEach(body => events.registerBody(body));
   return {
     blocksCat(x, y, z) {
-      const center = { x, y: y + 0.28, z };
+      const center = { x, y: y + CAT_COLLIDER_CENTER_HEIGHT, z };
       return fixedObstacles.some(collider => collider.intersectsShape(catShape, center, upright));
     },
     swat(position, yaw) {

@@ -2,6 +2,7 @@ import { JOYSTICK_SPEED } from '../joystick.js';
 import {Box3,Vector3} from 'three';
 import {createPhysicsWorld} from './physics-world.js';
 import {createFloorContactAudio} from '../feedback/floor-contact-audio.js';
+import {fitCatCollider} from './cat-collider.js';
 
 export const CHRISTMAS_TABLE=Object.freeze({halfWidth:1.95,halfDepth:2.65,edgeInset:.18});
 export function clampChristmasTarget(x,z){
@@ -22,9 +23,10 @@ export async function createChristmasPhysics(tableHeight=.807,audio=null){
   for(const x of [-1.65,1.65])for(const z of [-2.25,2.25])world.createCollider(R.ColliderDesc.cuboid(.08,.34,.08).setTranslation(x,.34,z),fixed);
   const catBody=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(0,tableHeight+.2,0));
   catBody.userData={floorAsset:'player-cat'};
-  world.createCollider(R.ColliderDesc.cuboid(.21,.22,.25).setMass(.45).setFriction(0).setRestitution(0)
+  const catCollider=world.createCollider(R.ColliderDesc.cuboid(.21,.22,.25).setMass(.45).setFriction(0).setRestitution(0)
     .setCollisionGroups((1<<16)|0xffef),catBody);
   catBody.setEnabledTranslations(true,false,true,true);catBody.lockRotations(true,true);catBody.setGravityScale(0,true);catBody.enableCcd(true);
+  fitCatCollider(physics,catBody,catCollider,.2);
   const contactAudio=createFloorContactAudio(physics,floorCollider,audio);contactAudio.setCatBody(catBody);
   return {
     physics,catBody,floorCollider,contactAudio,
