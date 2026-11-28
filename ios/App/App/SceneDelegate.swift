@@ -1,8 +1,25 @@
 import UIKit
 import Capacitor
+import AVFAudio
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
+
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        do {
+            try AVAudioSession.sharedInstance().setActive(true)
+        } catch {
+            NSLog("Pixel Paws audio activation failed: %@", error.localizedDescription)
+        }
+    }
+
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        do {
+            try AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
+        } catch {
+            NSLog("Pixel Paws audio deactivation failed: %@", error.localizedDescription)
+        }
+    }
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }

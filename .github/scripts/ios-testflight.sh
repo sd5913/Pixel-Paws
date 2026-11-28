@@ -84,6 +84,7 @@ xcodebuild archive -project ios/App/App.xcodeproj -scheme PixelPaws \
   DEVELOPMENT_TEAM="$APPLE_TEAM_ID" PROVISIONING_PROFILE_SPECIFIER="$profile_uuid"
 app="$work/PixelPaws.xcarchive/Products/Applications/PixelPaws.app"
 test -s "$app/public/index.html"
+node scripts/verify-packaged-audio.mjs "$app/public/assets/audio"
 test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")" = "$bundle_id"
 test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Info.plist")" = "$MARKETING_VERSION"
 test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$app/Info.plist")" = "$BUILD_NUMBER"

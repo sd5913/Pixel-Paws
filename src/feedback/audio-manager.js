@@ -3,6 +3,8 @@ import { IMPACT_CONFIG } from './config.js';
 import { impactLevel, impactVolume, parseAudioPath } from './audio-catalog.js';
 import { readAudioPreferences, normalizeAudioPreferences } from '../audio-preferences.js';
 
+const AUDIO_GESTURES = ['pointerdown', 'touchend', 'click', 'keydown'];
+
 export class AudioManager {
   constructor({ three = THREE, fetchImpl = (...args) => globalThis.fetch(...args), random = Math.random,
     warn = console.warn, development = ['localhost', '127.0.0.1'].includes(globalThis.location?.hostname),
@@ -29,6 +31,9 @@ export class AudioManager {
       } else void this.unlock();
     };
     this.gesture = () => { void this.unlock(); };
+    this.contextChanged = () => {
+      if (this.listener?.context.state === 'running') this.startMusic();
+    };
   }
 
   init(camera, scene) {
@@ -47,8 +52,8 @@ export class AudioManager {
       for (let i = 0; i < IMPACT_CONFIG.uiPoolSize; i++) this.ui.push(new this.three.Audio(this.listener));
       this.setMasterVolume(this.volume);
       globalThis.document?.addEventListener('visibilitychange', this.visibility);
-      globalThis.document?.addEventListener('pointerdown', this.gesture, true);
-      globalThis.document?.addEventListener('keydown', this.gesture, true);
+      for (const event of AUDIO_GESTURES) globalThis.document?.addEventListener(event, this.gesture, true);
+      this.listener.context.addEventListener?.('statechange', this.contextChanged);
       return true;
     } catch (error) {
       this.warn('Audio unavailable; gameplay will continue silently.', error);
@@ -94,7 +99,8 @@ export class AudioManager {
       const context = this.listener.context;
       if (context.state !== 'running') await context.resume();
       if (this.disposed || context.state !== 'running') return false;
-      this.removeGestureListeners();
+      // iOS may interrupt a previously unlocked context. Keep gesture recovery
+      // available for the entire scene, including touchend/click activation.
       this.startMusic();
       return true;
     } catch { return false; } // A later gesture may retry.
@@ -275,8 +281,7 @@ export class AudioManager {
   }
 
   removeGestureListeners() {
-    globalThis.document?.removeEventListener('pointerdown', this.gesture, true);
-    globalThis.document?.removeEventListener('keydown', this.gesture, true);
+    for (const event of AUDIO_GESTURES) globalThis.document?.removeEventListener(event, this.gesture, true);
   }
 
   dispose() {
@@ -284,6 +289,7 @@ export class AudioManager {
     globalThis.removeEventListener?.('pixel-paws-audio', this.preferencesChanged);
     globalThis.document?.removeEventListener('visibilitychange', this.visibility);
     this.removeGestureListeners();
+    this.listener?.context.removeEventListener?.('statechange', this.contextChanged);
     for (const source of [...this.positional, ...this.ui, ...this.objectVoices.values(), ...(this.catVoice ? [this.catVoice] : []), ...(this.fireVoice ? [this.fireVoice] : []), ...(this.musicVoice ? [this.musicVoice] : [])]) {
       if (source.isPlaying) source.stop();
       // Unplayed THREE.Audio nodes have not yet connected their graph.

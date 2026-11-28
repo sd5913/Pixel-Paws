@@ -27,3 +27,4 @@ jobs:
             -configuration Debug -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/pixel-paws-ios" CODE_SIGNING_ALLOWED=NO build
           test -s "$RUNNER_TEMP/pixel-paws-ios/Build/Products/Debug-iphonesimulator/PixelPaws.app/public/index.html"
+          node scripts/verify-packaged-audio.mjs "$RUNNER_TEMP/pixel-paws-ios/Build/Products/Debug-iphonesimulator/PixelPaws.app/public/assets/audio"

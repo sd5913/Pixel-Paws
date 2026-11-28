@@ -26,6 +26,60 @@ class Sound extends Group {
 const three = { AudioListener: Listener, PositionalAudio: Sound, Audio: Sound };
 const hit = { audioMaterial: 'ceramic', surfaceMaterial: 'wood', impactStrength: .2, position: { x: 1, y: 2, z: 3 } };
 
+test('touch activation retries a rejected unlock and recovers after a later iOS interruption', async t => {
+  const previous = globalThis.document;
+  const document = new EventTarget();
+  globalThis.document = document;
+  t.after(() => { globalThis.document = previous; });
+  const manager = new AudioManager({ three, warn() {} });
+  manager.init(new Group(), new Group());
+  const context = manager.listener.context;
+  let attempts = 0;
+  context.resume = async () => {
+    attempts++;
+    if (attempts === 1) throw new Error('gesture not accepted');
+    context.state = 'running';
+  };
+  document.dispatchEvent(new Event('pointerdown'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(manager.ready(), false);
+  document.dispatchEvent(new Event('touchend'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(manager.ready(), true);
+  context.state = 'interrupted';
+  document.dispatchEvent(new Event('click'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(manager.ready(), true);
+  assert.equal(attempts, 3);
+  manager.dispose();
+  document.dispatchEvent(new Event('touchend'));
+  assert.equal(attempts, 3, 'disposed scenes remove recovery listeners');
+});
+
+test('a delayed running state starts loaded music and releases its listener on disposal', t => {
+  class StateListener extends Listener {
+    constructor() {
+      super();
+      Object.assign(this.context, { addEventListener: (...args) => this.events.addEventListener(...args),
+        removeEventListener: (...args) => this.events.removeEventListener(...args) });
+    }
+    events = new EventTarget();
+  }
+  class MusicSound extends Sound { setLoop() {} }
+  const manager = new AudioManager({ three: { ...three, AudioListener: StateListener, Audio: MusicSound }, warn() {} });
+  manager.init(new Group(), new Group());
+  manager.buffers.set('music:bgm', [{}]);
+  const listener = manager.listener;
+  listener.context.state = 'running';
+  listener.events.dispatchEvent(new Event('statechange'));
+  assert.equal(manager.musicVoice.isPlaying, true);
+  manager.dispose();
+  let starts = 0;
+  manager.startMusic = () => starts++;
+  listener.events.dispatchEvent(new Event('statechange'));
+  assert.equal(starts, 0);
+});
+
 test('music and effects channels can be changed independently while playing', async () => {
   class MusicSound extends Sound {
     gain = { gain: { cancelScheduledValues() {} }, disconnect() {} };
