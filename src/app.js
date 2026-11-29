@@ -1,4 +1,5 @@
 import { finishLoading, failLoading } from './loading-screen.js';
+import { renderRoundRating } from './round-rating.js';
 import { createCampaignProgress } from './campaign-progress.js';
 import { mountAudioSettings, confirmProgressReset } from './campaign-ui.js';
 import { ensureControlsGuide } from './controls-guide.js';
@@ -47,6 +48,7 @@ const ui = {
   roundRating: document.querySelector('#round-rating'),
   resultConfetti: document.querySelector('#result-confetti'),
 };
+renderRoundRating(ui.roundRating, 0);
 
 // Bundle the artwork so controls and counters survive interrupted asset requests.
 const artworkParser = new DOMParser();
@@ -404,8 +406,7 @@ document.querySelector('#reset-achievements').addEventListener('click', async ev
       bestScore = 0;
       ui.bestScore.textContent = 'Best score: 0';
       ui.newRecord.hidden = true;
-      ui.roundRating.dataset.stars = '0';
-      ui.roundRating.setAttribute('aria-label', '0 out of 3 stars');
+      renderRoundRating(ui.roundRating, 0);
     }
     document.querySelector('#achievement-reset-status').textContent = reset ? 'Progress reset.' : 'Could not reset progress on this device.';
   } finally { button.disabled = false; }
@@ -607,7 +608,6 @@ function renderScore(snapshot) {
     ui.nextLevel.textContent = cleared ? 'Next' : 'Retry';
     if (!debugScoring && !customRound) createCampaignProgress().record(1, snapshot, stars);
     ui.resultArt.src = `assets/ui/ui-results-${cleared ? 'cleared' : 'time-up'}.png`;
-    ui.roundRating.querySelector('img').src = ui.resultArt.src;
     ui.result.setAttribute('aria-label', cleared ? 'Table cleared' : 'Time’s up');
     const newRecord = !debugScoring && !customRound && (cleared || snapshot.reason === 'timeout') && snapshot.total > bestScore;
     if (newRecord) {
@@ -622,8 +622,7 @@ function renderScore(snapshot) {
     ui.bestScore.textContent = `Best score: ${bestScore}`;
     renderDigits(ui.finalScore, snapshot.total);
     ui.finalScore.setAttribute('aria-label', `Final score ${snapshot.total}`);
-    ui.roundRating.setAttribute('aria-label', `${stars} out of 3 stars`);
-    ui.roundRating.dataset.stars = stars;
+    renderRoundRating(ui.roundRating, stars);
     const reveal = () => {
       if (ui.result.open) return;
       if (stars === 3) showResultConfetti();
@@ -661,6 +660,7 @@ function onKey(event, pressed) {
 window.addEventListener('keydown', event => onKey(event, true));
 window.addEventListener('keyup', event => onKey(event, false));
 window.addEventListener('blur', resetInput);
+window.addEventListener('resize', resetInput);
 document.addEventListener('visibilitychange', () => { if (document.hidden) resetInput(); });
 
 function resetPrototypeScene() {
@@ -820,6 +820,7 @@ function animate(timestamp) {
 function resizeRenderer() {
   const width = gameRoot.clientWidth;
   const height = gameRoot.clientHeight;
+  if (width <= 0 || height <= 0) return;
   renderer.setSize(width, height, false);
   const aspect = width / height;
   homeCamera.aspect = aspect;

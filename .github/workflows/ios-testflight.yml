@@ -91,13 +91,15 @@ jobs:
         id: prepare
         if: steps.gate.outputs.enabled == 'true'
         run: |
-          tag_commit="$(git ls-remote origin "refs/tags/${GITHUB_REF_NAME}^{}" | cut -f1)"
-          if [[ -z "$tag_commit" ]]; then
-            tag_commit="$(git ls-remote origin "refs/tags/${GITHUB_REF_NAME}" | cut -f1)"
-          fi
-          if [[ "$tag_commit" != "$GITHUB_SHA" ]]; then
-            echo 'Tagged commit no longer matches the remote tag ref.' >&2
-            exit 1
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag_commit="$(git ls-remote origin "refs/tags/${GITHUB_REF_NAME}^{}" | cut -f1)"
+            if [[ -z "$tag_commit" ]]; then
+              tag_commit="$(git ls-remote origin "refs/tags/${GITHUB_REF_NAME}" | cut -f1)"
+            fi
+            if [[ "$tag_commit" != "$GITHUB_SHA" ]]; then
+              echo 'Tagged commit no longer matches the remote tag ref.' >&2
+              exit 1
+            fi
           fi
 
           number="$(node .github/scripts/ios-upload.mjs build-number)"

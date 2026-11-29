@@ -207,6 +207,7 @@ scene.add(fill);
 
 function resize() {
   const { clientWidth: width, clientHeight: height } = renderer.domElement.parentElement;
+  if (width <= 0 || height <= 0) return;
   const aspect = width / height;
   resizePlayCamera(camera, aspect);
   renderer.setSize(width, height);
@@ -250,6 +251,7 @@ const canvas = renderer.domElement;
 let drag = null;
 const resetInput = () => { pressed.clear(); drag = null; };
 window.addEventListener('blur', resetInput);
+window.addEventListener('resize', resetInput);
 document.addEventListener('visibilitychange', () => { if (document.hidden) resetInput(); });
 window.addEventListener('keydown', event => {
   if (!levelUI.playing) return;

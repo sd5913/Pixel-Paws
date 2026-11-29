@@ -178,17 +178,11 @@ body:not([data-game-state="playing"]) #swat { display: none; }
 #new-record { top: 34.8%; right: 13%; color: #9d3527; font-size: 3.7cqw; font-weight: 900; text-align: right; text-transform: uppercase; }
 #best-score { top: 61.5%; font: 700 3.7cqw/1 ui-monospace, monospace; text-transform: uppercase; }
 #round-rating { position: absolute; inset: 0; pointer-events: none; }
-#round-rating img {
+#round-rating svg {
   display: block;
   width: 100%;
   height: 100%;
-  filter: url('assets/ui/ui-result-star-tint.svg#earned');
-  clip-path: inset(67% var(--unearned-stars) 20% 25%);
 }
-#round-rating[data-stars="0"] img { display: none; }
-#round-rating[data-stars="1"] { --unearned-stars: 59%; }
-#round-rating[data-stars="2"] { --unearned-stars: 42%; }
-#round-rating[data-stars="3"] { --unearned-stars: 25%; }
 #result-confetti { position: absolute; inset: 0; overflow: hidden; border-radius: 7%; pointer-events: none; }
 #result-confetti span {
   position: absolute;
