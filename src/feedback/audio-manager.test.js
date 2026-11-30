@@ -184,3 +184,30 @@ test('burning sound loops once, respects effects controls and stops cleanly',asy
  manager.setPreferences({effectsEnabled:true,effectsVolume:.25});assert.ok(manager.setBurningCount(1));assert.ok(voice.volume<.075);
  manager.setMuted(true);assert.equal(voice.isPlaying,false);manager.dispose();assert.ok(voice.disconnected);
 });
+
+test('bundled Capacitor audio accepts status zero and still rejects failed samples', async t => {
+  const previous = globalThis.location;
+  globalThis.location = new URL('capacitor://localhost/play.html');
+  t.after(() => {
+    if (previous === undefined) delete globalThis.location;
+    else globalThis.location = previous;
+  });
+  const warnings = [];
+  const manager = new AudioManager({
+    three,
+    warn: message => warnings.push(message),
+    fetchImpl: async url => ({
+      ok: false,
+      status: url.endsWith('missing.mp3') ? 404 : 0,
+      json: async () => ['music/bgm.mp3', 'ui/start.mp3', 'ui/missing.mp3'],
+      arrayBuffer: async () => new ArrayBuffer(8),
+    }),
+  });
+  t.after(() => manager.dispose());
+  manager.init(new Group(), new Group());
+  await manager.preload();
+  assert.equal(manager.sample('music', 'bgm').byteLength, 8);
+  assert.equal(manager.sample('ui', 'start').byteLength, 8);
+  assert.equal(manager.buffers.has('ui:missing'), false);
+  assert.deepEqual(warnings, ['Could not load audio sample: ui/missing.mp3']);
+});
