@@ -1,6 +1,7 @@
 import { modelThumbnails } from './model-thumbnail.js';
 import { renderRoundRating } from './round-rating.js';
 import { bindResultScroll } from './result-scroll.js';
+import { playResultConfetti, clearResultConfetti } from './result-confetti.js';
 import { bodyHasLeftRoundTable } from './round-table-footprint.js';
 import { finishLoading } from './loading-screen.js';
 import { bindSwatButton } from './swat-button.js';
@@ -134,12 +135,8 @@ export function createLevelUI({ level, onSwat, onRestart, targets = [], tableHei
     result.setAttribute('aria-label', cleared ? 'Table cleared' : 'Time’s up');
     result.showModal();
     const papers = find('#result-confetti');
-    papers.replaceChildren();
-    if (rating === 3) for (let i = 0; i < 20; i++) {
-      const paper = document.createElement('span');
-      for (const [key, value] of Object.entries({paper:['#ffd05c','#f78962','#5bbbd2','#ef9aab'][i%4],spread:`${(i-10)*3.5}cqw`,rise:`${-14-i%5*5}cqw`,spin:`${i*41}deg`,delay:`${i%4*28}ms`})) paper.style.setProperty('--'+key,value);
-      papers.append(paper);
-    }
+    if (rating === 3) playResultConfetti(papers);
+    else clearResultConfetti(papers);
   }
   function enterRound() {
     if(!started){
@@ -161,7 +158,7 @@ export function createLevelUI({ level, onSwat, onRestart, targets = [], tableHei
       find('#final-countdown').hidden=true;find('#combo-clock').hidden=true;
       find('#combo-clock span').style.width='0%';
       shell.querySelectorAll('.score-popup').forEach(p=>p.remove());
-      find('#result-confetti').replaceChildren();
+      clearResultConfetti(find('#result-confetti'));
     }
     if(!started&&protectedTargets.length){
       setState('warning');warning.showModal();

@@ -3,6 +3,7 @@ import { renderRoundRating } from './round-rating.js';
 import { createCampaignProgress } from './campaign-progress.js';
 import { mountAudioSettings, confirmProgressReset } from './campaign-ui.js';
 import { ensureControlsGuide } from './controls-guide.js';
+import { playResultConfetti, clearResultConfetti } from './result-confetti.js';
 import { resetSavedProgress } from './reset-progress.js';
 import { bindResultScroll } from './result-scroll.js';
 import { setWordmark } from './ui-wordmark.js';
@@ -577,18 +578,7 @@ function renderDigits(element, value) {
 }
 
 function showResultConfetti() {
-  const colors = ['#ffd05c', '#f78962', '#5bbbd2', '#ef9aab', '#fff2b1'];
-  const paths = [[-37, -15], [-32, -27], [-25, -34], [-19, -14], [-14, -29], [-8, -39], [0, -23],
-    [8, -36], [14, -19], [20, -31], [27, -22], [33, -30], [37, -16]];
-  ui.resultConfetti.replaceChildren(...paths.map(([spread, rise], index) => {
-    const piece = document.createElement('span');
-    piece.style.setProperty('--paper', colors[index % colors.length]);
-    piece.style.setProperty('--spread', `${spread}cqw`);
-    piece.style.setProperty('--rise', `${rise}cqw`);
-    piece.style.setProperty('--spin', `${(spread < 0 ? -1 : 1) * (120 + index * 19)}deg`);
-    piece.style.setProperty('--delay', `${(index % 4) * 28}ms`);
-    return piece;
-  }));
+  playResultConfetti(ui.resultConfetti);
 }
 
 function renderScore(snapshot) {
@@ -625,9 +615,9 @@ function renderScore(snapshot) {
     renderRoundRating(ui.roundRating, stars);
     const reveal = () => {
       if (ui.result.open) return;
-      if (stars === 3) showResultConfetti();
-      else ui.resultConfetti.replaceChildren();
       ui.result.showModal();
+      if (stars === 3) showResultConfetti();
+      else clearResultConfetti(ui.resultConfetti);
     };
     // Stop the round immediately, but let the final points remain visible first.
     if (gained > 0 && !cleared) resultRevealTimer = setTimeout(reveal, 700);
