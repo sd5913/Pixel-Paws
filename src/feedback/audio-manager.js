@@ -5,6 +5,15 @@ import { readAudioPreferences, normalizeAudioPreferences } from '../audio-prefer
 
 const AUDIO_GESTURES = ['pointerdown', 'touchend', 'click', 'keydown'];
 
+function isUsableAudioResponse(response, url) {
+  if (response.ok) return true;
+  if (response.status !== 0 || globalThis.location?.protocol !== 'capacitor:') return false;
+
+  // Older WKWebView versions can return status 0 with an intact local body.
+  const resolved = new URL(url, globalThis.location.href);
+  return resolved.protocol === 'capacitor:' && resolved.host === globalThis.location.host;
+}
+
 export class AudioManager {
   constructor({ three = THREE, fetchImpl = (...args) => globalThis.fetch(...args), random = Math.random,
     warn = console.warn, development = ['localhost', '127.0.0.1'].includes(globalThis.location?.hostname),
@@ -69,7 +78,7 @@ export class AudioManager {
     this.loading = (async () => {
       try {
         const response = await this.fetchImpl(this.catalogUrl);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!isUsableAudioResponse(response, this.catalogUrl)) throw new Error(`HTTP ${response.status}`);
         const paths = await response.json();
         if (!Array.isArray(paths)) throw new Error('Audio catalog must be an array.');
         await Promise.all(paths.map(async path => {
@@ -79,7 +88,7 @@ export class AudioManager {
             // Encode individual path segments so spaces and # in filenames are safe.
             const url = this.catalogUrl.replace(/[^/]*$/, '') + path.split('/').map(encodeURIComponent).join('/');
             const sample = await this.fetchImpl(url);
-            if (!sample.ok) throw new Error(`HTTP ${sample.status}`);
+            if (!isUsableAudioResponse(sample, url)) throw new Error(`HTTP ${sample.status}`);
             const buffer = await context.decodeAudioData(await sample.arrayBuffer());
             if (this.disposed) return;
             const key = `${entry.kind}:${entry.key}`;
