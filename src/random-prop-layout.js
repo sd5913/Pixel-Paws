@@ -9,7 +9,7 @@ export function randomizeTableItems(items,shape,{random=Math.random,gap=.055}={}
    let candidate;
    for(let attempt=0;attempt<1600;attempt++){
     const x=(random()*2-1)*limitX,z=(random()*2-1)*limitZ;
-    if(Math.abs(x)<item.halfX+.40&&Math.abs(z)<item.halfZ+.43)continue;
+    if(Math.abs(x)<item.halfX+.43&&Math.abs(z)<item.halfZ+.43)continue;
     if(shape.radius&&Math.hypot(Math.abs(x)+item.halfX,Math.abs(z)+item.halfZ)>shape.radius-.07)continue;
     if(placed.some(p=>Math.abs(x-p.x)<item.halfX+p.item.halfX+gap&&Math.abs(z-p.z)<item.halfZ+p.item.halfZ+gap))continue;
     candidate={item,x,z};break;

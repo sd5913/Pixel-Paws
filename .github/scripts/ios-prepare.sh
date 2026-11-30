@@ -5,6 +5,7 @@ set -euo pipefail
 npm ci --ignore-scripts
 npm run build
 npx --no-install cap sync ios
+node scripts/verify-packaged-audio.mjs
 
 packages="$RUNNER_TEMP/pixel-paws-spm"
 xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme PixelPaws \

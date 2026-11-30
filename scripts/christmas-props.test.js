@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {Scene,Vector2,Box3,Vector3} from 'three';
 import validator from 'gltf-validator';
 import {parseGlb} from '../src/assets/load-assets.js';
-import {createChristmasPhysics,CHRISTMAS_TABLE} from '../src/physics/christmas-physics.js';
+import {createChristmasPhysics,addChristmasEnvironmentColliders,CHRISTMAS_TABLE} from '../src/physics/christmas-physics.js';
 import {createChristmasProps} from '../src/christmas-props.js';
 import {CHRISTMAS_PROPS} from '../src/christmas-prop-layout.js';
 
@@ -142,6 +142,28 @@ test('fire spreads to a nearby combustible prop and reset restores materials',as
  for(let i=0;i<50;i++)fire.update(.05);
  assert.ok(fire.burning.has(19));fire.reset();assert.equal(fire.burning.size,0);
  assert.ok(!scene.getObjectByName('Spreading_prop_fire'));env.physics.dispose();
+});
+
+test('a prop pushed against the real fireplace barrier ignites without a room flame template',async()=>{
+ const {createChristmasFire}=await import('../src/christmas-room-effects.js');
+ const scene=new Scene(),env=await createChristmasPhysics(),props=await createChristmasProps(scene,env,.807,loadGeometry);
+ addChristmasEnvironmentColliders(env.physics,new Scene());
+ const gift=props.entries.find(e=>e.spec.id===10);
+ for(const entry of props.entries)if(entry!==gift)entry.body.setEnabled(false);
+ gift.body.setTranslation({x:0,y:gift.start.y,z:-2.15},true);
+ const fire=createChristmasFire(scene,[gift],new Scene());
+ try{
+  for(let i=0;i<240;i++){env.step(1/60,new Vector2(0,-2.47));props.update(1/60);fire.update(1/60);}
+  assert.ok(fire.burning.has(10),'reachable fireplace frontage must trigger fire');
+  const active=fire.burning.get(10),layers=active.group.children.filter(n=>n.isInstancedMesh);
+  assert.equal(layers.length,2,'batch five outer flames and five cores into two draws');
+  assert.ok(new Box3().setFromObject(layers[0],true).max.y>.9,'floor fire must reach above the tabletop');
+  fire.update(NaN);assert.ok(Number.isFinite(active.age));
+  const clones=active.originals.map(([node])=>Array.isArray(node.material)?node.material:[node.material]).flat();
+  let disposed=0;clones.forEach(m=>m.addEventListener('dispose',()=>disposed++));
+  fire.reset();assert.equal(disposed,clones.length);assert.equal(fire.burning.size,0);
+  assert.ok(!scene.getObjectByName('Spreading_prop_fire'));
+ }finally{fire.reset();env.physics.dispose();}
 });
 
 test('random Christmas layouts stay stable before and after repeated restarts',async()=>{

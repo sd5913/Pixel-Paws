@@ -4,6 +4,7 @@ import { createFloorContactAudio } from '../feedback/floor-contact-audio.js';
 import { createPhysicsWorld } from './physics-world.js';
 import { addBakingChairColliders } from './baking-chair-colliders.js';
 import { addBakingWindowColliders } from './baking-window-colliders.js';
+import { fitCatCollider } from './cat-collider.js';
 
 export async function createBakingPhysics(tableHeight, tableRadius, audio = null) {
   const physics = await createPhysicsWorld();
@@ -20,10 +21,11 @@ export async function createBakingPhysics(tableHeight, tableRadius, audio = null
   addBakingChairColliders(physics,tableRadius);
   addBakingWindowColliders(physics,tableRadius);
   const catBody=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(0,tableHeight+.2,0));
-  world.createCollider(R.ColliderDesc.cuboid(.21,.22,.25).setMass(.45).setFriction(0).setRestitution(0)
+  const catCollider=world.createCollider(R.ColliderDesc.cuboid(.21,.22,.25).setMass(.45).setFriction(0).setRestitution(0)
     .setCollisionGroups((1<<16)|0xffef).setSolverGroups((1<<16)|0xffff),catBody);
   floorAudio.setCatBody(catBody);
   catBody.setEnabledTranslations(true,false,true,true);catBody.lockRotations(true,true);catBody.setGravityScale(0,true);catBody.enableCcd(true);
+  fitCatCollider(physics,catBody,catCollider,.2);
   function resetCat(position={x:0,z:0}){
     floorAudio.reset();
     catBody.setTranslation({x:position.x,y:tableHeight+.2,z:position.z},true);

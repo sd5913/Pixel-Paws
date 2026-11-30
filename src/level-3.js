@@ -46,6 +46,7 @@ const key=new THREE.DirectionalLight('#ffcf94',2.6);key.position.set(-3,5,2);key
 const fireLight=new THREE.PointLight('#ff9b3d',9,8,2);fireLight.position.set(0,.65,-2.95);scene.add(fireLight);
 function resize() {
   const { clientWidth: width, clientHeight: height } = renderer.domElement.parentElement;
+  if (width <= 0 || height <= 0) return;
   const aspect = width / height;
   resizePlayCamera(camera, aspect);
   camera.left *= 1.02; camera.right *= 1.02;
@@ -91,6 +92,7 @@ const canvas = renderer.domElement;
 let drag = null;
 const resetInput = () => { pressed.clear(); drag = null; };
 window.addEventListener('blur', resetInput);
+window.addEventListener('resize', resetInput);
 document.addEventListener('visibilitychange', () => { if (document.hidden) resetInput(); });
 window.addEventListener('keydown', event => {
   if (!levelUI.playing) return;

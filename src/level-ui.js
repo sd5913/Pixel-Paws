@@ -1,4 +1,5 @@
 import { modelThumbnails } from './model-thumbnail.js';
+import { renderRoundRating } from './round-rating.js';
 import { bindResultScroll } from './result-scroll.js';
 import { bodyHasLeftRoundTable } from './round-table-footprint.js';
 import { finishLoading } from './loading-screen.js';
@@ -42,6 +43,7 @@ export function createLevelUI({ level, onSwat, onRestart, targets = [], tableHei
   library.setAttribute('aria-hidden', 'true');
   document.body.prepend(library);
   const find = selector => shell.querySelector(selector);
+  renderRoundRating(find('#round-rating'), 0);
   find('#pause-button img').src = 'assets/ui/ui-button-pause-bars.svg';
   const joystick = createJoystick(find('#joystick'));
   const targetBounds = new Box3();
@@ -108,7 +110,6 @@ export function createLevelUI({ level, onSwat, onRestart, targets = [], tableHei
     const cleared = snapshot.reason === 'cleared';
     const art = `assets/ui/ui-results-${cleared ? 'cleared' : 'time-up'}.png`;
     find('.result-art').src = art;
-    find('#round-rating img').src = art;
     renderDigits(find('#final-score'), snapshot.total);
     const rating = roundRating({...snapshot,level}).stars;
     campaign.record(level, snapshot, rating);
@@ -118,8 +119,7 @@ export function createLevelUI({ level, onSwat, onRestart, targets = [], tableHei
     find('#new-achievements').hidden = !unlocked.length;
     completion.hidden = !(level === 3 && cleared);
     completion.textContent = campaign.complete() ? 'All rooms cleared!' : 'Christmas room cleared!';
-    find('#round-rating').dataset.stars = rating;
-    find('#round-rating').setAttribute('aria-label', `${rating} out of 3 stars`);
+    renderRoundRating(find('#round-rating'), rating);
     find('#final-score').setAttribute('aria-label', `Final score ${snapshot.total}`);
     const newRecord = snapshot.total > record;
     if (newRecord) { record = snapshot.total; try { localStorage.setItem(recordKey, String(record)); } catch { /* Keep the in-memory record. */ } }
@@ -153,7 +153,16 @@ export function createLevelUI({ level, onSwat, onRestart, targets = [], tableHei
   }
   function begin(reset = false) {
     clearInterval(countdown);
-    if(reset){achievements.discard();onRestart();started=false;}
+    if(reset){
+      achievements.discard();onRestart();started=false;
+      lastScore=0;lastBonus=0;scoringTarget=null;
+      renderDigits(find('#score'),0);find('#score').setAttribute('aria-label','Score 0');
+      renderDigits(find('#timer'),'00:45');find('.timer-panel').setAttribute('aria-label','Time remaining 45 seconds');
+      find('#final-countdown').hidden=true;find('#combo-clock').hidden=true;
+      find('#combo-clock span').style.width='0%';
+      shell.querySelectorAll('.score-popup').forEach(p=>p.remove());
+      find('#result-confetti').replaceChildren();
+    }
     if(!started&&protectedTargets.length){
       setState('warning');warning.showModal();
       const counter=warning.querySelector('.protection-countdown');

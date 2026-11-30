@@ -73,9 +73,15 @@ export function addGameSettings(shell, pauseMenu, pause) {
   shell.append(open);
   open.onclick = () => {
     pause();
+    // Pausing can itself expire the round and show its result. In that case
+    // leave the result visible instead of opening settings over it.
+    if (!pauseMenu.open) return;
     pauseMenu.close();
     const dialog = panel('Settings'); mountAudioSettings(dialog);
-    dialog.addEventListener('close', () => { dialog.remove(); pauseMenu.showModal(); }, { once: true }); dialog.showModal();
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      if (document.body.dataset.gameState === 'paused') pauseMenu.showModal();
+    }, { once: true }); dialog.showModal();
   };
 }
 

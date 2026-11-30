@@ -13,7 +13,9 @@ test('round-table edge permits tangent motion without outward dash bounce',async
       assert.ok(Math.abs(env.catBody.translation().x-radius)<1e-5);
     }
     let previous=env.catBody.translation(),travel=0;
-    for(let frame=0;frame<120;frame++) {
+    // Stay on the open front arc. The full-size cat now correctly collides
+    // with the rear window barrier instead of completing a circle through it.
+    for(let frame=0;frame<60;frame++) {
       const angle=Math.atan2(previous.z,previous.x);
       const x=previous.x+(Math.cos(angle)-Math.sin(angle))*3.8/60;
       const z=previous.z+(Math.sin(angle)+Math.cos(angle))*3.8/60;

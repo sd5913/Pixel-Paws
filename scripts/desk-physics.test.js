@@ -9,6 +9,7 @@ import { createPhysicsEventManager } from '../src/physics/physics-events.js';
 import { connectPhysicsScoring } from '../src/physics-score-bridge.js';
 import { createScoring } from '../src/scoring.js';
 import { JOYSTICK_SPEED } from '../src/joystick.js';
+import { CAT_COLLIDER_RADIUS, CAT_COLLIDER_CONTACT_SKIN } from '../src/physics/cat-collider.js';
 
 async function fixture({ legacy = false } = {}) {
   const layout = JSON.parse(await readFile('src/scenes/study-desk-gameplay.scene.json', 'utf8'));
@@ -403,7 +404,9 @@ test('cat motor reverses immediately after a blocked dash and respects the desk 
       .setTranslation(0, study.surface.height + 0.3, -0.65));
     const dash = JOYSTICK_SPEED.dash;
     for (let frame = 0; frame < 45; frame++) simulation.step(1 / 30, { x: 0, z: -dash });
-    assert.ok(player.position.z < -0.25 && player.position.z > -0.40, 'cat stops at the obstacle');
+    const obstacleFace = -.65 + .025;
+    assert.ok(Math.abs(player.position.z - (obstacleFace + CAT_COLLIDER_RADIUS + CAT_COLLIDER_CONTACT_SKIN)) < .035,
+      'full-size cat stops in front of the obstacle');
     const blocked = player.position.z;
     simulation.step(1 / 30, { x: 0, z: JOYSTICK_SPEED.walk });
     assert.ok(player.position.z > blocked + 0.03, 'reverses on the next frame');

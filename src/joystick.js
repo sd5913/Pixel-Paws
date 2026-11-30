@@ -29,6 +29,7 @@ export function createJoystick(element) {
   }
   function update(event) {
     const box = element.getBoundingClientRect();
+    if (box.width <= knob.offsetWidth || box.height <= 0) { reset(); return; }
     const dx = event.clientX - box.left - box.width / 2;
     const dy = event.clientY - box.top - box.height / 2;
     const dash = stableDash(Math.hypot(dx, dy), box.width / 2, value.dash);
@@ -52,6 +53,7 @@ export function createJoystick(element) {
     element.addEventListener(type, (event) => { if (event.pointerId === pointerId) reset(); });
   }
   window.addEventListener('blur', reset);
+  window.addEventListener('resize', reset);
   document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
   return { read: () => ({ ...value }), reset };
 }
