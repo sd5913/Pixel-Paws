@@ -22,10 +22,11 @@ test('outer drag retains capture and cancellation/focus loss clears dash feedbac
   const windowEvents = {};
   const classes = new Set();
   let capture = null;
+  let padWidth = 140;
   const knob = { offsetWidth: 56, style: {} };
   const element = {
     querySelector: () => knob,
-    getBoundingClientRect: () => ({ left: 0, top: 0, width: 140, height: 140 }),
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: padWidth, height: padWidth }),
     classList: { remove: key => classes.delete(key), toggle: (key, on) => on ? classes.add(key) : classes.delete(key) },
     addEventListener: (name, fn) => { listeners[name] = fn; },
     setPointerCapture: id => { capture = id; },
@@ -49,6 +50,16 @@ test('outer drag retains capture and cancellation/focus loss clears dash feedbac
     listeners.pointermove({ pointerId: 3, clientX: 200, clientY: 70 });
     windowEvents.blur();
     assert.equal(input.read().dash, false);
+    assert.equal(capture, null);
+    listeners.pointerdown({ button: 0, pointerId: 4, clientX: 200, clientY: 70, preventDefault() {} });
+    assert.equal(input.read().dash, true);
+    windowEvents.resize();
+    assert.deepEqual(input.read(), { x: 0, z: 0, dash: false });
+    assert.equal(capture, null, 'rotation releases the old pointer capture');
+    listeners.pointerdown({ button: 0, pointerId: 5, clientX: 90, clientY: 70, preventDefault() {} });
+    padWidth = 0;
+    listeners.pointermove({ pointerId: 5, clientX: 0, clientY: 0 });
+    assert.deepEqual(input.read(), { x: 0, z: 0, dash: false }, 'hidden pad cannot feed NaN into physics');
     assert.equal(capture, null);
   } finally {
     if (oldWindow === undefined) delete globalThis.window; else globalThis.window = oldWindow;

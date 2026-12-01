@@ -1,6 +1,18 @@
 import * as THREE from 'three';
 import { IMPACT_CONFIG } from './config.js';
 import { impactLevel, impactVolume, parseAudioPath } from './audio-catalog.js';
+import { readAudioPreferences, normalizeAudioPreferences } from '../audio-preferences.js';
+
+const AUDIO_GESTURES = ['pointerdown', 'touchend', 'click', 'keydown'];
+
+function isUsableAudioResponse(response, url) {
+  if (response.ok) return true;
+  if (response.status !== 0 || globalThis.location?.protocol !== 'capacitor:') return false;
+
+  // Older WKWebView versions can return status 0 with an intact local body.
+  const resolved = new URL(url, globalThis.location.href);
+  return resolved.protocol === 'capacitor:' && resolved.host === globalThis.location.host;
+}
 
 export class AudioManager {
   constructor({ three = THREE, fetchImpl = (...args) => globalThis.fetch(...args), random = Math.random,
@@ -12,6 +24,9 @@ export class AudioManager {
     this.positional = [];
     this.ui = [];
     this.volume = 1;
+    this.preferences = readAudioPreferences();
+    this.preferencesChanged = event => this.setPreferences(event.detail);
+    globalThis.addEventListener?.('pixel-paws-audio', this.preferencesChanged);
     this.muted = false;
     this.disposed = false;
     this.nextVoice = 0;
@@ -21,9 +36,13 @@ export class AudioManager {
     this.visibility = () => {
       if (globalThis.document?.hidden) {
         if (this.musicVoice?.isPlaying) this.musicVoice.pause();
+        if (this.fireVoice?.isPlaying) this.fireVoice.stop();
       } else void this.unlock();
     };
     this.gesture = () => { void this.unlock(); };
+    this.contextChanged = () => {
+      if (this.listener?.context.state === 'running') this.startMusic();
+    };
   }
 
   init(camera, scene) {
@@ -42,8 +61,8 @@ export class AudioManager {
       for (let i = 0; i < IMPACT_CONFIG.uiPoolSize; i++) this.ui.push(new this.three.Audio(this.listener));
       this.setMasterVolume(this.volume);
       globalThis.document?.addEventListener('visibilitychange', this.visibility);
-      globalThis.document?.addEventListener('pointerdown', this.gesture, true);
-      globalThis.document?.addEventListener('keydown', this.gesture, true);
+      for (const event of AUDIO_GESTURES) globalThis.document?.addEventListener(event, this.gesture, true);
+      this.listener.context.addEventListener?.('statechange', this.contextChanged);
       return true;
     } catch (error) {
       this.warn('Audio unavailable; gameplay will continue silently.', error);
@@ -59,7 +78,7 @@ export class AudioManager {
     this.loading = (async () => {
       try {
         const response = await this.fetchImpl(this.catalogUrl);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!isUsableAudioResponse(response, this.catalogUrl)) throw new Error(`HTTP ${response.status}`);
         const paths = await response.json();
         if (!Array.isArray(paths)) throw new Error('Audio catalog must be an array.');
         await Promise.all(paths.map(async path => {
@@ -69,7 +88,7 @@ export class AudioManager {
             // Encode individual path segments so spaces and # in filenames are safe.
             const url = this.catalogUrl.replace(/[^/]*$/, '') + path.split('/').map(encodeURIComponent).join('/');
             const sample = await this.fetchImpl(url);
-            if (!sample.ok) throw new Error(`HTTP ${sample.status}`);
+            if (!isUsableAudioResponse(sample, url)) throw new Error(`HTTP ${sample.status}`);
             const buffer = await context.decodeAudioData(await sample.arrayBuffer());
             if (this.disposed) return;
             const key = `${entry.kind}:${entry.key}`;
@@ -89,7 +108,8 @@ export class AudioManager {
       const context = this.listener.context;
       if (context.state !== 'running') await context.resume();
       if (this.disposed || context.state !== 'running') return false;
-      this.removeGestureListeners();
+      // iOS may interrupt a previously unlocked context. Keep gesture recovery
+      // available for the entire scene, including touchend/click activation.
       this.startMusic();
       return true;
     } catch { return false; } // A later gesture may retry.
@@ -121,7 +141,7 @@ export class AudioManager {
 
   /** @param {import('./events.js').ImpactEvent} event */
   playImpact(event) {
-    if (!this.ready() || !event.audioMaterial || !Number.isFinite(event.impactStrength)) return false;
+    if (!this.effectsReady() || !event.audioMaterial || !Number.isFinite(event.impactStrength)) return false;
     if (!event.position || !['x', 'y', 'z'].every(axis => Number.isFinite(event.position[axis]))) return false;
     const buffer = this.sample('impact', `${event.audioMaterial}/${event.surfaceMaterial ?? 'unknown'}/${impactLevel(event.impactStrength)}`);
     if (!buffer) return false;
@@ -130,7 +150,7 @@ export class AudioManager {
     if (source.isPlaying) source.stop();
     source.position.set(event.position.x, event.position.y, event.position.z);
     source.setBuffer(buffer);
-    source.setVolume(impactVolume(event.impactStrength));
+    source.setVolume(impactVolume(event.impactStrength) * this.preferences.effectsVolume);
     source.setPlaybackRate(IMPACT_CONFIG.playbackRateMin
       + this.random() * (IMPACT_CONFIG.playbackRateMax - IMPACT_CONFIG.playbackRateMin));
     source.play();
@@ -138,7 +158,7 @@ export class AudioManager {
   }
 
   playUISound(soundId, volume = 1) {
-    if (!this.ready()) return false;
+    if (!this.effectsReady()) return false;
     const buffer = this.sample('ui', soundId);
     if (!buffer) return false;
     const source = this.ui.find(voice => !voice.isPlaying) ?? this.ui[this.nextUIVoice++ % this.ui.length];
@@ -158,19 +178,19 @@ export class AudioManager {
     if(floorSound && this.musicVoice?.isPlaying){
       const now=this.listener.context.currentTime,gain=this.musicVoice.gain.gain;
       gain.cancelScheduledValues(now);gain.setValueAtTime(gain.value,now);
-      gain.linearRampToValueAtTime(.06,now+.015);
-      gain.setValueAtTime(.06,now+.18);
-      gain.linearRampToValueAtTime(.22,now+.38);
+      gain.linearRampToValueAtTime(.06*this.preferences.musicVolume,now+.015);
+      gain.setValueAtTime(.06*this.preferences.musicVolume,now+.18);
+      gain.linearRampToValueAtTime(.12*this.preferences.musicVolume,now+.38);
     }
     source.setPlaybackRate(floorSound ? 1 : 1);
-    source.setVolume(Math.max(0,Math.min(1,volume)));
+    source.setVolume(Math.max(0,Math.min(1,volume)) * this.preferences.effectsVolume);
     source.play();
     return true;
   }
 
-  playObjectContact(objectId, landing = false) {
-    if (!this.ready()) return false;
-    const variants=this.buffers.get('ui:floor-pop');
+  playObjectContact(objectId, landing = false, soundId = 'floor-pop') {
+    if (!this.effectsReady()) return false;
+    const variants=this.buffers.get('ui:'+soundId);
     if(!variants?.length)return false;
     let hash=0;
     for(const character of objectId)hash=(Math.imul(hash,31)+character.charCodeAt(0))>>>0;
@@ -179,7 +199,7 @@ export class AudioManager {
     if(!voice){voice=new this.three.Audio(this.listener);this.objectVoices.set(key,voice);}
     if(voice.isPlaying)return false;
     voice.setBuffer(variants[hash%variants.length]);
-    voice.setVolume(landing?1:.85);
+    voice.setVolume((landing?1.35:1.1) * this.preferences.effectsVolume);
     const now=this.listener.context.currentTime;
     const start=Math.max(now,this.nextObjectPopAt);
     this.nextObjectPopAt=start+.035;
@@ -197,26 +217,38 @@ export class AudioManager {
     if(!this.musicVoice?.isPlaying)return;
     const now=this.listener.context.currentTime,gain=this.musicVoice.gain.gain;
     gain.cancelScheduledValues(now);gain.setValueAtTime(gain.value,now);
-    gain.linearRampToValueAtTime(.06,now+.015);gain.setValueAtTime(.06,now+.18);
-    gain.linearRampToValueAtTime(.22,now+.38);
+    gain.linearRampToValueAtTime(.06*this.preferences.musicVolume,now+.015);gain.setValueAtTime(.06*this.preferences.musicVolume,now+.18);
+    gain.linearRampToValueAtTime(.12*this.preferences.musicVolume,now+.38);
   }
 
   startMusic() {
-    if (!this.ready() || globalThis.document?.hidden || this.musicVoice?.isPlaying) return false;
+    if (!this.ready() || !this.preferences.musicEnabled || this.preferences.musicVolume === 0 || globalThis.document?.hidden || this.musicVoice?.isPlaying) return false;
     const buffer = this.buffers.get('music:bgm')?.[0];
     if (!buffer) return false;
     if (!this.musicVoice) {
       this.musicVoice = new this.three.Audio(this.listener);
       this.musicVoice.setBuffer(buffer);
       this.musicVoice.setLoop(true);
-      this.musicVoice.setVolume(.22);
+      this.musicVoice.setVolume(.12 * this.preferences.musicVolume);
     }
     this.musicVoice.play();
     return true;
   }
 
+  setBurningCount(count) {
+    const active=Math.max(0,Number.isFinite(count)?count:0);
+    if(!active||!this.effectsReady()||globalThis.document?.hidden){if(this.fireVoice?.isPlaying)this.fireVoice.stop();return false;}
+    const buffer=this.buffers.get('ui:fire-crackle')?.[0];if(!buffer)return false;
+    if(!this.fireVoice){this.fireVoice=new this.three.Audio(this.listener);this.fireVoice.setBuffer(buffer);this.fireVoice.setLoop(true);}
+    const volume=Math.min(.30,.16+Math.log2(active+1)*.035)*this.preferences.effectsVolume;
+    if(this.fireVoice.isPlaying&&this.fireVoice.gain?.gain.setTargetAtTime)this.fireVoice.gain.gain.setTargetAtTime(volume,this.listener.context.currentTime,.06);
+    else this.fireVoice.setVolume(volume);
+    if(!this.fireVoice.isPlaying)this.fireVoice.play();
+    return true;
+  }
+
   playCatMeow() {
-    if (!this.ready() || this.catVoice?.isPlaying) return false;
+    if (!this.effectsReady() || this.catVoice?.isPlaying) return false;
     const buffer = this.sample('ui', 'meow');
     if (!buffer) return false;
     if (!this.catVoice) this.catVoice = new this.three.Audio(this.listener);
@@ -224,9 +256,25 @@ export class AudioManager {
     // One complete meow from the supplied recording, without the other calls.
     this.catVoice.offset = 4.94;
     this.catVoice.duration = .68;
-    this.catVoice.setVolume(.8);
+    this.catVoice.setVolume(.8 * this.preferences.effectsVolume);
     this.catVoice.play();
     return true;
+  }
+
+  effectsReady() {
+    return this.ready() && this.preferences.effectsEnabled && this.preferences.effectsVolume > 0;
+  }
+
+  setPreferences(value) {
+    this.preferences = normalizeAudioPreferences(value);
+    // Stop existing effects so a disabled channel becomes silent immediately.
+    for (const source of [...this.positional, ...this.ui, ...this.objectVoices.values(), ...(this.catVoice ? [this.catVoice] : []), ...(this.fireVoice ? [this.fireVoice] : [])]) if (source.isPlaying) source.stop();
+    if (this.musicVoice) {
+      this.musicVoice.gain?.gain.cancelScheduledValues(this.listener.context.currentTime);
+      this.musicVoice.setVolume(.12 * this.preferences.musicVolume);
+      if ((!this.preferences.musicEnabled || this.preferences.musicVolume === 0) && this.musicVoice.isPlaying) this.musicVoice.pause();
+    }
+    this.startMusic();
   }
 
   setMasterVolume(value) {
@@ -236,21 +284,22 @@ export class AudioManager {
 
   setMuted(value) {
     this.muted = Boolean(value);
-    if (this.muted) for (const source of [...this.positional, ...this.ui, ...this.objectVoices.values(), ...(this.catVoice ? [this.catVoice] : []), ...(this.musicVoice ? [this.musicVoice] : [])]) if (source.isPlaying) source.stop();
+    if (this.muted) for (const source of [...this.positional, ...this.ui, ...this.objectVoices.values(), ...(this.catVoice ? [this.catVoice] : []), ...(this.fireVoice ? [this.fireVoice] : []), ...(this.musicVoice ? [this.musicVoice] : [])]) if (source.isPlaying) source.stop();
     this.setMasterVolume(this.volume);
     if (!this.muted) this.startMusic();
   }
 
   removeGestureListeners() {
-    globalThis.document?.removeEventListener('pointerdown', this.gesture, true);
-    globalThis.document?.removeEventListener('keydown', this.gesture, true);
+    for (const event of AUDIO_GESTURES) globalThis.document?.removeEventListener(event, this.gesture, true);
   }
 
   dispose() {
     this.disposed = true;
+    globalThis.removeEventListener?.('pixel-paws-audio', this.preferencesChanged);
     globalThis.document?.removeEventListener('visibilitychange', this.visibility);
     this.removeGestureListeners();
-    for (const source of [...this.positional, ...this.ui, ...this.objectVoices.values(), ...(this.catVoice ? [this.catVoice] : []), ...(this.musicVoice ? [this.musicVoice] : [])]) {
+    this.listener?.context.removeEventListener?.('statechange', this.contextChanged);
+    for (const source of [...this.positional, ...this.ui, ...this.objectVoices.values(), ...(this.catVoice ? [this.catVoice] : []), ...(this.fireVoice ? [this.fireVoice] : []), ...(this.musicVoice ? [this.musicVoice] : [])]) {
       if (source.isPlaying) source.stop();
       // Unplayed THREE.Audio nodes have not yet connected their graph.
       if (source.source) source.disconnect();

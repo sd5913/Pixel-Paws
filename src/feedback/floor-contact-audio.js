@@ -7,7 +7,10 @@ export function createFloorContactAudio(physics, floorCollider, audio) {
     let touching = false;
     physics.world.contactPair(first, second, manifold => {
       for (let i = 0; i < manifold.numContacts(); i++) {
-        if (manifold.contactDist(i) <= .006) touching = true;
+        // Rapier solves contact at the surfaces' skin distance, before the
+        // underlying meshes intersect. Sound must follow that same contact.
+        const skin = (first.contactSkin?.() ?? 0) + (second.contactSkin?.() ?? 0);
+        if (manifold.contactDist(i) <= .006 + skin) touching = true;
       }
     });
     return touching;
@@ -38,8 +41,9 @@ export function createFloorContactAudio(physics, floorCollider, audio) {
           || body.userData?.floorAsset === 'player-cat' || !isTouching(floorCollider, collider)) return;
         landed.add(body.handle);
         if (!body.userData?.floorAsset) return;
-        if(audio.playObjectContact)audio.playObjectContact(body.userData.floorAsset+':'+body.handle,true);
-        else audio.playUISound('floor-pop',1);
+        const soundId=/vase|strawberry-jam|glass-spice-jar|glass-jug|christmas-prop-(02|11|17)$/.test(body.userData.floorAsset)?'glass-break':'floor-pop';
+        if(audio.playObjectContact)audio.playObjectContact(body.userData.floorAsset+':'+body.handle,true,soundId);
+        else audio.playUISound(soundId,1);
       });
     },
     reset() { landed.clear(); hit.clear(); audio?.resetObjectContactSounds?.(); },
