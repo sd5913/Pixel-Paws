@@ -8,6 +8,8 @@ and is playable on the web, with an iOS version in preparation.
 
 Web Link:
 https://sd5913.github.io/Pixel-Paws/level-3.html
+TestFlight Link:
+https://testflight.apple.com/join/AmZWTfrp
 
 ## Screenshots
 
