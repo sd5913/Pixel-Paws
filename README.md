@@ -6,6 +6,8 @@ achievements. Best scores and achievements are saved on the current device.
 The game has no account, leaderboard, or in-game currency. It uses Three.js
 and is playable on the web, with an iOS version in preparation.
 
+## Play Online or on IOS
+
 Web Link:
 https://sd5913.github.io/Pixel-Paws/level-3.html
 
