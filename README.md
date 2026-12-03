@@ -77,7 +77,6 @@ The collision feedback pipeline loads local samples when available. See
 For mobile UI artwork filenames, export sizes and layout handoff requirements,
 see [`docs/ui-assets.md`](docs/ui-assets.md).
 
-<<<<<<< HEAD
 ## Shared 3D Asset Viewer
 
 Run `npm run viewer:serve` after `npm ci`, then open
@@ -152,8 +151,6 @@ deployment step:
 The build uses relative asset paths, so it works at that project subpath. Pull
 requests do not deploy to Pages.
 
-=======
->>>>>>> 1ecfb846154a49390a8c3a02a274770727894b45
 ### Privacy Policy for iOS TestFlight
 
 The intended public URL is `https://sd5913.github.io/Pixel-Paws/privacy/`.
