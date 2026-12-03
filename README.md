@@ -9,30 +9,31 @@ and is playable on the web, with an iOS version in preparation.
 # Landing Page
 <img width="2654" height="1428" alt="Screenshot 2026-12-03 130142" src="https://github.com/user-attachments/assets/f3d21033-3432-4d99-92b6-ac702e0e82db" />
 
+-
 The landing page introduces Pixel Paws as a playful browser game and sets its cozy tone with colorful cat-and-desk artwork. Visitors can explore the How to Play and Goodies sections to learn about the controls and collectible achievements. Prominent Play buttons take them directly from the introduction into the game.
 
 # Start Page
 <img width="2728" height="1398" alt="Screenshot 2026-12-03 130219" src="https://github.com/user-attachments/assets/49e16c0e-f4b3-407f-aaae-236f5eea5696" />
 
-
+-
 This is the in-game title screen, shown before a round begins. It presents the cat and desk scene alongside the Start button, with settings and achievements available from the same screen. The timer, score display, and play area introduce the interface players will use during a round.
 
 # Level 1
 <img width="2740" height="1442" alt="Screenshot 2026-12-03 130509" src="https://github.com/user-attachments/assets/62eb452b-5b43-4b90-8175-f4ad043b0461" />
 
-
+-
 Level 1 takes the cat to a study desk filled with everyday objects to knock over. Players move around the desk, line up swats, and use the on-screen controls or keyboard to chase targets. A timer and score display track progress as they try to clear the desk before time runs out.
 
 # Level 2
 <img width="2750" height="1464" alt="Screenshot 2026-12-03 130543" src="https://github.com/user-attachments/assets/090df005-a9f7-404f-b73b-9538041c7af9" />
 
-
+-
 Level 2, Kitchen Mischief, moves the game to a baking table surrounded by kitchen props, from mixing bowls and utensils to eggs and baked treats. Players guide the cat around the table and swat objects to topple them for points. The familiar timed round and score display return in a new themed setting with fresh objects to explore.
 
 # Level 3
 <img width="2754" height="1450" alt="Screenshot 2026-12-03 130641" src="https://github.com/user-attachments/assets/2b1666c3-1be6-4f37-b44b-e071c310ed47" />
 
-
+-
 Level 3, Christmas Cozy, places the play area in a warm holiday room decorated with a fireplace, tree, and seasonal details. Baubles, gifts, stockings, and other festive props give the cat plenty of things to push and knock over. Players use the same movement and swat controls to score points before the round timer expires.
 
 
