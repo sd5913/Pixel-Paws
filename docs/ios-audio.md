@@ -9,7 +9,7 @@ iOS preparation, simulator builds and the release archive now compare the packag
 ## Validation
 
 - Run `npm ci`, `npm test`, `npm run build`.
-- Run `npx cap sync ios` and `node scripts/verify-packaged-audio.mjs`.
+- Run `npm run ios:sync` and `node scripts/verify-packaged-audio.mjs`.
 - The macOS iOS check must compile the Swift changes; Windows cannot run Xcode.
 - After review and merge, build and upload a **new** TestFlight version. An already installed build does not receive JavaScript or native fixes automatically.
 - On a physical iPhone: confirm BGM after Start, cat meow, individual contact/landing sounds and glass break. Repeat with Silent mode on and off, with in-game channels off/on, and after locking/unlocking or backgrounding/returning. Check recovery after an interruption as well. Browser checks cannot establish that a physical device's audio route is audible.

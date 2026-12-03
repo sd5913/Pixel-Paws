@@ -49,7 +49,7 @@ For example, `src/assets/audio/impacts/ceramic/wood/medium/hit-01.mp3`. Levels m
 
 The plastic, paper, metal, ceramic and glass vs wood folders for all three levels are intentionally empty. No binary audio is included. WAV, OGG and M4A are also discovered; check codec support on the target WebView. Use short, trimmed, consistently normalized recordings; long music should not be added to this short-sample preload catalog.
 
-Because this is esbuild, not Vite, `buildAudioAssets()` recursively discovers local files during every build, copies them to `www/assets/audio/`, and writes `catalog.json`. The runtime fetches that local catalog and preloads/decodeAudioData buffers. No hand-maintained sample list is needed. Empty folders generate `[]`, and missing/failed files are skipped. Development on localhost warns once for each missing requested material/level or UI ID. You can explicitly set `development: true` in the AudioManager constructor for remote development. There is no fallback to a different material or intensity level.
+Because this is esbuild, not Vite, `buildAudioAssets()` recursively discovers local files during every build, copies them to the selected build output's `assets/audio/`, and writes `catalog.json`. The runtime fetches that local catalog and preloads/decodeAudioData buffers. No hand-maintained sample list is needed. Empty folders generate `[]`, and missing/failed files are skipped. Development on localhost warns once for each missing requested material/level or UI ID. You can explicitly set `development: true` in the AudioManager constructor for remote development. There is no fallback to a different material or intensity level.
 
 **Cloudflare and external storage are not required.** These sound effects ship with the app, work offline once installed, and use relative asset URLs compatible with Capacitor.
 
@@ -81,9 +81,15 @@ npm test
 npm run build
 npm run preview
 npm run android:sync
+npm run ios:sync
 ```
 
-Build validates assets and emits `www`; `capacitor.config.json` already has `webDir: "www"`. Android sync rebuilds and copies all bundled files, including the catalog and sounds, into Capacitor. Then use the existing Android Studio/Gradle workflow. There is no configured iOS platform in this checkout; if one is added, build then use `npx cap sync ios`. No native code edits are needed. Do not commit `www` or native generated output.
+Build validates assets and emits the web site in `www/`, with the landing page as
+its entry. Native sync builds `mobile-www/`, with the game as its entry, then
+copies the app and packaged audio into Capacitor. Use the existing Android
+Studio/Gradle workflow; iOS sync requires the iOS platform and Xcode environment.
+No native code edits are needed. Do not commit generated web output or native
+generated output.
 
 No lint or type-check scripts are configured. Unit/integration checks cover contact filtering, real Rapier impulses/rest/reset, existing scoring and swats, audio pooling/lifecycle, empty catalog discovery, and VFX/outline subscriptions. A Chromium mobile smoke check also exercised scene loading, Start, swat, pause/resume, empty catalog, and actual Web Audio unlock/playback/pooling/mute/disposal using an in-memory silent test buffer. No playable sound files are shipped, so final listening, codec and attenuation checks require licensed samples and an Android/iOS device.
 

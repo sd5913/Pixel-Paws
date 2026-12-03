@@ -98,6 +98,8 @@ its own Android runner and uploads it without store credentials. A Play release
 needs its own signing and store setup. iOS requires a Mac, Xcode, an Apple
 developer account for distribution and a separately added iOS platform; see
 [Capacitor environment setup](https://capacitorjs.com/docs/getting-started/environment-setup).
+Run `npm run ios:sync` before opening the iOS project in Xcode. Native builds
+launch the game directly; the web build retains the landing page.
 Electron desktop packaging is a separate wrapper; see
 [Tetrilaunch's desktop workflow](https://github.com/venetanji/tetrilaunch/blob/main/.github/workflows/desktop.yml).
 

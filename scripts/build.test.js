@@ -54,4 +54,10 @@ test('buildSite bundles local Three.js and copies packaged assets', async () => 
   assert.equal(await readFile(join(outputDir, 'assets', 'asset-manifest.json'), 'utf8'), '{"schemaVersion":1}');
   assert.equal(await readFile(join(outputDir, 'scenes', 'preview.scene.json'), 'utf8'), '{"schemaVersion":1}');
   await assert.rejects(readFile(join(outputDir, 'assets', 'validation.js')), { code: 'ENOENT' });
+
+  const mobileOutputDir = join(fixtureRoot, 'mobile-www');
+  await buildSite({ sourceDir, outputDir: mobileOutputDir, indexPage: 'game' });
+  assert.match(await readFile(join(mobileOutputDir, 'index.html'), 'utf8'), /app\.js/);
+  assert.doesNotMatch(await readFile(join(mobileOutputDir, 'index.html'), 'utf8'), /landing\.css/);
+  assert.match(await readFile(join(outputDir, 'index.html'), 'utf8'), /landing\.css/);
 });

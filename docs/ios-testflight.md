@@ -17,8 +17,7 @@ requires Xcode 26 or later with the iOS 26 SDK or newer for App Store Connect up
 ```sh
 npm ci
 npm test
-npm run build
-npx cap sync ios
+npm run ios:sync
 npx cap open ios
 ```
 

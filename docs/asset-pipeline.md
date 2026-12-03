@@ -10,7 +10,7 @@ export report is `src/assets/asset-spec.json`. Gameplay uses five scaled mug
 instances from `src/scenes/study-desk-gameplay.scene.json`; the asset review
 layout separately displays a native-scale mug.
 
-The app bundles the npm-installed `three` package and `GLTFLoader` with esbuild. GLB files and JSON scene data are copied from `src/` to `www/`, so the Capacitor application does not need a CDN or a network connection to load Three.js assets.
+The app bundles the npm-installed `three` package and `GLTFLoader` with esbuild. GLB files and JSON scene data are copied from `src/` to the web build and `mobile-www/`, so the Capacitor application does not need a CDN or a network connection to load Three.js assets.
 
 ## Add an asset
 
@@ -67,4 +67,8 @@ The preview deliberately does not register its placeholder with the runner's cur
 - copies the manifest and models from `src/assets/` to `www/assets/` (authoring generators and reports stay out of the app build);
 - copies `src/scenes/` to `www/scenes/`.
 
-The existing Capacitor `webDir` remains `www`, so `npm run android:sync` and the Android build workflow are unchanged.
+`npm run build:mobile` runs the same build into `mobile-www/`, but uses the game
+page as `mobile-www/index.html`. Capacitor's `webDir` points to this directory,
+so both native platforms launch directly into the game. `npm run android:sync`
+and `npm run ios:sync` build it before syncing; the normal `npm run build`
+continues to publish the landing page to `www/index.html` for the web build.

@@ -3,8 +3,7 @@ set -euo pipefail
 
 # Run without signing or upload credentials on both PR and release runners.
 npm ci --ignore-scripts
-npm run build
-npx --no-install cap sync ios
+npm run ios:sync
 node scripts/verify-packaged-audio.mjs
 
 packages="$RUNNER_TEMP/pixel-paws-spm"

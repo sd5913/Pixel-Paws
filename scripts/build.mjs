@@ -5,13 +5,17 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { buildAudioAssets } from './audio-assets.mjs';
 
-export async function buildSite({ sourceDir = 'src', outputDir = 'www' } = {}) {
+export async function buildSite({ sourceDir = 'src', outputDir = 'www', indexPage = 'landing' } = {}) {
+  if (indexPage !== 'landing' && indexPage !== 'game') {
+    throw new Error(`Unsupported index page: ${indexPage}`);
+  }
+
   await rm(outputDir, { recursive: true, force: true });
   await mkdir(outputDir, { recursive: true });
   await mkdir(resolve(outputDir, 'assets'), { recursive: true });
 
   await Promise.all([
-    cp(resolve(sourceDir, 'landing.html'), resolve(outputDir, 'index.html')),
+    cp(resolve(sourceDir, indexPage === 'landing' ? 'landing.html' : 'index.html'), resolve(outputDir, 'index.html')),
     cp(resolve(sourceDir, 'index.html'), resolve(outputDir, 'play.html')),
     cp(resolve(sourceDir, 'level-2.html'), resolve(outputDir, 'level-2.html')),
     cp(resolve(sourceDir, 'level-3.html'), resolve(outputDir, 'level-3.html')),
