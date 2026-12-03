@@ -8,6 +8,7 @@ and is playable on the web, with an iOS version in preparation.
 
 Web Link:
 https://sd5913.github.io/Pixel-Paws/level-3.html
+
 TestFlight Link:
 https://testflight.apple.com/join/AmZWTfrp
 
@@ -54,3 +55,29 @@ Level 3, Christmas Cozy, places the play area in a warm holiday room decorated w
 - **Rooms and progression:** Play through the study desk, baking table, and Christmas room, each with its own props and score targets. Clearing the first two rooms offers a Next step in the campaign, while the third can be replayed; in the Christmas room, fire can also spread between nearby combustible props. Best scores, stars, and room-clear records are tracked separately for each room.
 - **Achievements:** Earn badges for specific play milestones: **First Mischief** for knocking one target off; **Paw Power** for swatting four different targets in a round; **Double Tap** for landing two swats that each hit at least two targets; **Clean Sweep** for clearing every target with three stars; **Lightning Paws** for clearing a room in 25 seconds or less; **Desk Dominoes** for a six-target fall combo; and **Repeat Offender** for knocking 75 targets off across completed rounds.
 - **Settings and saved progress:** The Look options change the game's visual palette, while separate Music and Sound Effects controls adjust or mute each audio channel. Best scores, campaign clears, stars, and unlocked achievements are saved locally on the device; there is no account or online leaderboard.
+
+
+## Team and development
+
+Developed collaboratively for SD5913 at The Hong Kong Polytechnic University using p5.js, JavaScript, HTML and CSS.
+
+| Member | GitHub | Focus |
+| --- | --- | --- |
+| Leaya Elizabeth Larson (Callisto)| [@26039093g](https://github.com/Crystalll0) | Scrum Master, Translation, Githun Manager, and Code Maintance |
+| HUANG Kaixin | [@HuangKaia12](https://github.com/HuangKaia12) | Game Designer, UI Designer, and UI Art |
+| WU Shengnan | [@Shuniii1010](https://github.com/Shuniii1010) | Internal testing, Physics Engine, and 3D Asset Creation |
+| LIN Zhiyu | [@Lin-Zhiyu00](https://github.com/Lin-Zhiyu00) | Visual Direction, Web/IOS Development, and System Designer |
+
+AI assisted with code implementation; team roles are documented separately from commit authorship.
+
+### Project resources
+
+| Resource | Contents |
+| --- | --- |
+| [Project record](docs/project-record.md) | Development timeline, design decisions, team contributions, feedback and historical screenshots |
+| [Team board](https://github.com/orgs/sd5913/projects/6) | Planning and coordination |
+| [Automated checks](docs/tests/) | Recorded logic and localisation checks |
+| [Credits & licences](docs/credits.md) | Asset sources and AI assistance |
+
+Final course deadline: **6 December 2026, 23:59 HKT**.
+
