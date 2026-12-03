@@ -765,7 +765,8 @@ function stepGame(delta) {
   if (!deskPhysics) return;
   if (!game.playing) {
     // Let already-falling props finish landing behind the results panel.
-    if (game.snapshot().state === 'ended') deskPhysics.step(delta, {x:0,z:0});
+    const snapshot = game.snapshot();
+    if (snapshot.state === 'ended' && !snapshot.resetting) deskPhysics.step(delta, {x:0,z:0});
     return;
   }
 

@@ -1,5 +1,6 @@
 import { createFloorContactAudio } from '../feedback/floor-contact-audio.js';
 import { Box3 } from 'three';
+import { hasLeftRectangularTable } from '../table-clearance.js';
 import { createVaseBreakage } from './vase-breakage.js';
 import { createPhysicsWorld } from './physics-world.js';
 import { createPhysicsBody, syncPhysicsBody } from './physics-body.js';
@@ -71,7 +72,13 @@ export async function createDeskPhysics(study, player, { events = physicsEvents,
     physics.world.maxCcdSubsteps = 4;
   }
   const breakages = dynamic.filter(({instance})=>instance.assetId === 'glass-vase')
-    .map(({instance,body})=>createVaseBreakage(physics,instance,body,floorCollider));
+    .map(({instance,body})=>createVaseBreakage(physics,instance,body,floorCollider,{
+      onBreak(){
+        if(clearedOffDesk.has(instance.id))return;
+        clearedOffDesk.add(instance.id);
+        events.bus?.emit('game:object-cleared',{objectId:instance.id});
+      },
+    }));
   const catShape = cat.colliders[0].shape;
   const upright = { x: 0, y: 0, z: 0, w: 1 };
   const { centerXZ: [centerX, centerZ], halfExtentsXZ: [halfX, halfZ] } = study.surface;
@@ -140,9 +147,8 @@ export async function createDeskPhysics(study, player, { events = physicsEvents,
         if(clearedOffDesk.has(instance.id))continue;
         instance.object3D.updateMatrixWorld(true);
         clearanceBounds.setFromObject(instance.object3D,true);
-        const outside=clearanceBounds.max.x<centerX-halfX || clearanceBounds.min.x>centerX+halfX
-          || clearanceBounds.max.z<centerZ-halfZ || clearanceBounds.min.z>centerZ+halfZ;
-        if(outside && clearanceBounds.min.y<study.surface.height-.05){
+        const deskBounds={min:{x:clearanceBounds.min.x-centerX,y:clearanceBounds.min.y,z:clearanceBounds.min.z-centerZ},max:{x:clearanceBounds.max.x-centerX,y:clearanceBounds.max.y,z:clearanceBounds.max.z-centerZ}};
+        if(hasLeftRectangularTable(deskBounds,study.surface.height,{halfWidth:halfX,halfDepth:halfZ})){
           clearedOffDesk.add(instance.id);
           events.bus?.emit('game:object-cleared',{objectId:instance.id});
         }
