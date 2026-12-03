@@ -63,7 +63,7 @@ Developed collaboratively for SD5913 at The Hong Kong Polytechnic University usi
 
 | Member | GitHub | Focus |
 | --- | --- | --- |
-| Leaya Elizabeth Larson (Callisto)| [@26039093g](https://github.com/Crystalll0) | Scrum Master, Translation, Githun Manager, and Code Maintance |
+| Leaya Elizabeth Larson (Callisto)| [@26039093g](https://github.com/Crystalll0) | Scrum Master, Translation, Github Manager, and Code Maintance |
 | HUANG Kaixin | [@HuangKaia12](https://github.com/HuangKaia12) | Game Designer, UI Designer, and UI Art |
 | WU Shengnan | [@Shuniii1010](https://github.com/Shuniii1010) | Internal testing, Physics Engine, and 3D Asset Creation |
 | LIN Zhiyu | [@Lin-Zhiyu00](https://github.com/Lin-Zhiyu00) | Visual Direction, Web/IOS Development, and System Designer |
@@ -77,7 +77,7 @@ AI assisted with code implementation; team roles are documented separately from 
 | [Project record](docs/project-record.md) | Development timeline, design decisions, team contributions, feedback and historical screenshots |
 | [Team board](https://github.com/orgs/sd5913/projects/27/views/1) | Planning and coordination |
 | [Automated checks](docs/tests/) | Recorded logic and localisation checks |
-| [Credits & licences](docs/credits.md) | Asset sources and AI assistance |
+| [Credits](docs/credits.md) | AI assistance Disclosure|
 
 Final course deadline: **6 December 2026, 23:59 HKT**.
 
