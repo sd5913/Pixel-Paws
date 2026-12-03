@@ -9,7 +9,6 @@ and is playable on the web, with an iOS version in preparation.
 # Landing Page
 <img width="2654" height="1428" alt="Screenshot 2026-12-03 130142" src="https://github.com/user-attachments/assets/f3d21033-3432-4d99-92b6-ac702e0e82db" />
 
-
 The landing page introduces Pixel Paws as a playful browser game and sets its cozy tone with colorful cat-and-desk artwork. Visitors can explore the How to Play and Goodies sections to learn about the controls and collectible achievements. Prominent Play buttons take them directly from the introduction into the game.
 
 # Start Page
