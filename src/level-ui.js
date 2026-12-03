@@ -73,6 +73,16 @@ export function createLevelUI({ level, onSwat, onRestart, targets = [], tableHei
   const warning=document.createElement('dialog');warning.id='protection-intro';warning.setAttribute('aria-labelledby','protection-title');
   if(protectedTargets.length){
     const pictures=modelThumbnails(protectedTargets);
+    const hud=document.createElement('aside');hud.className='protected-hud';hud.setAttribute('aria-label','Keep these objects on the table');
+    protectedTargets.forEach((target,i)=>{
+      const rule=protectedRules.find(r=>r.id===target.id);
+      const item=document.createElement('div');item.className='protected-hud-item';
+      const image=document.createElement('img');image.src=pictures[i];image.alt=rule.name;
+      const penalty=document.createElement('span');penalty.textContent='−'+rule.penalty;penalty.className='protected-hud-penalty';
+      item.setAttribute('aria-label',`${rule.name}: lose ${rule.penalty} points if dropped`);
+      item.append(image,penalty);hud.append(item);
+    });
+    shell.append(hud);
     const title=document.createElement('h2');title.id='protection-title';title.textContent='Keep these on the table!';warning.append(title);
     const list=document.createElement('div');list.className='protection-items';
     protectedTargets.forEach((target,i)=>{const rule=protectedRules.find(r=>r.id===target.id),card=document.createElement('article');
