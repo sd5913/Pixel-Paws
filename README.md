@@ -74,7 +74,6 @@ AI assisted with code implementation; team roles are documented separately from 
 
 | Resource | Contents |
 | --- | --- |
-| [Project record](docs/project-record.md) | Development timeline, design decisions, team contributions, feedback and historical screenshots |
 | [Team board](https://github.com/orgs/sd5913/projects/27/views/1) | Planning and coordination |
 | [Automated checks](docs/tests/) | Recorded logic and localisation checks |
 | [Credits](docs/credits.md) | AI assistance Disclosure|
