@@ -9,17 +9,27 @@ and is playable on the web, with an iOS version in preparation.
 # Landing Page
 <img width="2654" height="1428" alt="Screenshot 2026-12-03 130142" src="https://github.com/user-attachments/assets/f3d21033-3432-4d99-92b6-ac702e0e82db" />
 
+The site introduces Pixel Paws, explains how to play, and links visitors straight into the game.
+
 # Start Page
 <img width="2728" height="1398" alt="Screenshot 2026-12-03 130219" src="https://github.com/user-attachments/assets/49e16c0e-f4b3-407f-aaae-236f5eea5696" />
+
+The in-game title screen presents the desk scene and provides access to Start, settings, and achievements.
 
 # Level 1
 <img width="2740" height="1442" alt="Screenshot 2026-12-03 130509" src="https://github.com/user-attachments/assets/62eb452b-5b43-4b90-8175-f4ad043b0461" />
 
+The study-desk round puts the cat among everyday desk props, with a timer, score display, and movement and swat controls.
+
 # Level 2
 <img width="2750" height="1464" alt="Screenshot 2026-12-03 130543" src="https://github.com/user-attachments/assets/090df005-a9f7-404f-b73b-9538041c7af9" />
 
+Kitchen Mischief moves the action to a baking table filled with kitchen props to topple and score points.
+
 # Level 3
 <img width="2754" height="1450" alt="Screenshot 2026-12-03 130641" src="https://github.com/user-attachments/assets/2b1666c3-1be6-4f37-b44b-e071c310ed47" />
+
+Christmas Cozy brings the game to a festive room with holiday decorations and props to knock over.
 
 
 
