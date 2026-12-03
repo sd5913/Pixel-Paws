@@ -104,6 +104,23 @@ test('cat reaches all four wooden edges and pushes props fully off the table',as
   }
 });
 
+test('props pushed toward the actual fireplace fall through the gap behind the table',async()=>{
+ const room=await loadGeometry('./assets/models/christmas-room.glb');
+ for(const x of [0,1.1])for(const half of [.06,.12]){
+  const env=await createChristmasPhysics(),{world,rapier:R}=env.physics;
+  try{
+   addChristmasEnvironmentColliders(env.physics,room);
+   env.catBody.setTranslation({x,y:1.007,z:-2},true);
+   const body=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(x,.807+half,-2.4));
+   body.enableCcd(true);
+   world.createCollider(R.ColliderDesc.cuboid(half,half,half).setMass(.08).setFriction(.65),body);
+   for(let i=0;i<420;i++)env.step(1/60,new Vector2(x,-100));
+   assert.ok(body.translation().y<.5,'prop must drop below tabletop, x='+x+', half='+half+', pose='+JSON.stringify(body.translation()));
+   assert.ok(body.translation().z+half< -CHRISTMAS_TABLE.halfDepth,'prop must clear the rear edge');
+  }finally{env.physics.dispose();}
+ }
+});
+
 test('snow stays inside a moving globe and lantern light follows its prop',async()=>{
   const scene=new Scene(),env=await createChristmasPhysics(),props=await createChristmasProps(scene,env,.807,loadGeometry);
   const globe=props.entries.find(e=>e.spec.id===11),lantern=props.entries.find(e=>e.spec.id===17);

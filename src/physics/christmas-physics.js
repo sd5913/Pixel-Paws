@@ -58,13 +58,17 @@ export async function createChristmasPhysics(tableHeight=.807,audio=null){
 export function addChristmasEnvironmentColliders(physics,room){
  const {world,rapier:R}=physics;room.updateMatrixWorld(true);
  const fixed=world.createRigidBody(R.RigidBodyDesc.fixed());
- // Seal the fireplace frontage so falling props cannot enter the firebox.
- world.createCollider(R.ColliderDesc.cuboid(1.7,1.6,.12).setTranslation(0,1.6,-2.84),fixed);
+ // Match the brick frontage at z=-3.125, leaving the real gap behind the table.
+ // The old barrier reached z=-2.72 and trapped props against the rear edge.
+ world.createCollider(R.ColliderDesc.cuboid(1.7,1.6,.12).setTranslation(0,1.6,-3.245)
+  .setFriction(0).setFrictionCombineRule(R.CoefficientCombineRule.Min),fixed);
  room.traverse(node=>{
   if(!node.isMesh||!node.visible||/Floor|Walnut_tabletop|Wood_grain|blanket|fringe|flame|heart|ember|Cottage|cottage|Window_cross/.test(node.name))return;
   if(!/Table_leg|Fireplace|Hearth|Mantel|Back_wall|Christmas_tree|Wrapped_gift|Gift_lid|Candle|Little_tree/.test(node.name))return;
   const box=new Box3().setFromObject(node,true),half=box.getSize(new Vector3()).multiplyScalar(.5),center=box.getCenter(new Vector3());
   if(Math.min(half.x,half.y,half.z)<.005)return;
-  world.createCollider(R.ColliderDesc.cuboid(half.x,half.y,half.z).setTranslation(center.x,center.y,center.z).setFriction(.7),fixed);
+  const collider=R.ColliderDesc.cuboid(half.x,half.y,half.z).setTranslation(center.x,center.y,center.z).setFriction(.7);
+  if(/Fireplace|Back_wall/.test(node.name))collider.setFriction(0).setFrictionCombineRule(R.CoefficientCombineRule.Min);
+  world.createCollider(collider,fixed);
  });
 }

@@ -30,6 +30,27 @@ async function fixture({ legacy = false } = {}) {
   });
 }
 
+test('a target wholly beyond the desk clears at table height and still clears after restart', async () => {
+  const study=await fixture({legacy:true});
+  const player=new Group();player.position.y=study.surface.height;
+  const events=createPhysicsEventManager(),endings=[];
+  const scoring=createScoring({onEnd:r=>endings.push(r)});
+  const targets=study.targets.filter(t=>t.id==='preview-mug-on-desk');
+  const disconnect=connectPhysicsScoring(events,scoring);
+  const simulation=await createDeskPhysics(study,player,{events,windowWall:false});
+  const mug=simulation.bodies.find(e=>e.instance.assetId==='mug');
+  try {
+    for(let round=0;round<2;round++){
+      study.reset();simulation.reset();scoring.startRound(targets);
+      mug.body.rigidBody.setTranslation({x:study.surface.centerXZ[0],y:study.surface.height+1,z:study.surface.centerXZ[1]},true);
+      simulation.step(1/60,{x:0,z:0});assert.equal(scoring.snapshot().fallenCount,0);
+      mug.body.rigidBody.setTranslation({x:study.surface.centerXZ[0]+study.surface.halfExtentsXZ[0]+3,y:study.surface.height+1,z:study.surface.centerXZ[1]},true);
+      simulation.step(1/60,{x:0,z:0});assert.equal(scoring.snapshot().reason,'cleared');
+      simulation.step(1/60,{x:0,z:0});assert.equal(endings.length,round+1);
+    }
+  } finally {disconnect();simulation.dispose();}
+});
+
 test('real cat contact pushes the mug off the desk, scores and resets physics', async () => {
   const study = await fixture({ legacy: true });
   const player = new Group();

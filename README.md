@@ -6,6 +6,23 @@ achievements. Best scores and achievements are saved on the current device.
 The game has no account, leaderboard, or in-game currency. It uses Three.js
 and is playable on the web, with an iOS version in preparation.
 
+# Landing Page
+<img width="2654" height="1428" alt="Screenshot 2026-12-03 130142" src="https://github.com/user-attachments/assets/f3d21033-3432-4d99-92b6-ac702e0e82db" />
+
+# Start Page
+<img width="2728" height="1398" alt="Screenshot 2026-12-03 130219" src="https://github.com/user-attachments/assets/49e16c0e-f4b3-407f-aaae-236f5eea5696" />
+
+# Level 1
+<img width="2740" height="1442" alt="Screenshot 2026-12-03 130509" src="https://github.com/user-attachments/assets/62eb452b-5b43-4b90-8175-f4ad043b0461" />
+
+# Level 2
+<img width="2750" height="1464" alt="Screenshot 2026-12-03 130543" src="https://github.com/user-attachments/assets/090df005-a9f7-404f-b73b-9538041c7af9" />
+
+# Level 3
+<img width="2754" height="1450" alt="Screenshot 2026-12-03 130641" src="https://github.com/user-attachments/assets/2b1666c3-1be6-4f37-b44b-e071c310ed47" />
+
+
+
 ## Run and change
 
 Install Node 24, then from the repository root:
@@ -45,6 +62,7 @@ The collision feedback pipeline loads local samples when available. See
 For mobile UI artwork filenames, export sizes and layout handoff requirements,
 see [`docs/ui-assets.md`](docs/ui-assets.md).
 
+<<<<<<< HEAD
 ## Shared 3D Asset Viewer
 
 Run `npm run viewer:serve` after `npm ci`, then open
@@ -119,6 +137,8 @@ deployment step:
 The build uses relative asset paths, so it works at that project subpath. Pull
 requests do not deploy to Pages.
 
+=======
+>>>>>>> 1ecfb846154a49390a8c3a02a274770727894b45
 ### Privacy Policy for iOS TestFlight
 
 The intended public URL is `https://sd5913.github.io/Pixel-Paws/privacy/`.
@@ -135,11 +155,3 @@ also publishes the page through the normal Pages deployment. After a
 successful deployment, check the public URL, then enter it in **App Store
 Connect → Pixel Paws → App Information → Privacy Policy URL** and in any
 TestFlight beta information field that asks for a privacy policy link.
-
-Before submitting the URL, the app owner should verify the shipped iOS build
-and bundled dependencies still have no analytics, ads, tracking, account flow,
-or server upload of gameplay data; confirm the App Store Connect app privacy
-answers and any required privacy manifests match the release. The current
-source saves best scores and achievements locally; appearance choices are
-handled on-device for the current session rather than persisted. Apple may
-separately process diagnostics and feedback for TestFlight testers.
