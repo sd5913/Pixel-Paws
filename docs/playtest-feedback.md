@@ -20,7 +20,9 @@ This document retrospectively records internal and external playtesting sessions
 
 **Evidence:** [PR #50 — Fix iOS audio, fire, result stars and gameplay collisions](https://github.com/sd5913/Pixel-Paws/pull/50); [PR #51 — Accept bundled iOS audio responses with status zero](https://github.com/sd5913/Pixel-Paws/pull/51).
 
-**Status:** Fixes merged; final physical-device verification remains unconfirmed in this record.
+**Status:** Fixed and verified by the team on a physical iOS device.
+
+**Follow-up (record updated 3 December 2026):** The team confirmed that audio works on the physical device after the fixes.
 
 ## 03. Second External Playtest — 1 December 2026
 
