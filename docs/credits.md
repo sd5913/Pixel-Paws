@@ -4,19 +4,6 @@ Pixel Paws is a small, team-developed game about a cat swatting objects from
 tables. These acknowledgements summarize contributions visible in the merged
 pull requests and commit history; they are not an exhaustive task-by-task list.
 
-## Project contributors
-
-- [26039093g](https://github.com/26039093g) — project foundation, physics and
-  asset-pipeline work, and build and release workflows.
-- [Lin-Zhiyu00](https://github.com/Lin-Zhiyu00) — gameplay and level scenes,
-  prop interactions, and level-specific effects.
-- [HuangKaia12](https://github.com/HuangKaia12) — gameplay interface, scoring,
-  timer and swat features, achievements, and protected-item reminders.
-- [Shuniii1010](https://github.com/Shuniii1010) — 3D asset creation and
-  integration, the asset viewer, and material-based collision feedback.
-- [venetanji](https://github.com/venetanji) — iOS build and release support,
-  platform configuration, and packaged-audio compatibility.
-
 ## AI assistance
 
 AI tools assisted in creating all project assets and in writing and improving
