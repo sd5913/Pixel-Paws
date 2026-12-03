@@ -77,7 +77,7 @@ AI assisted with code implementation; team roles are documented separately from 
 | Resource | Contents |
 | --- | --- |
 | [Team board](https://github.com/orgs/sd5913/projects/27/views/1) | Planning and coordination |
-| [Automated checks](docs/tests/) | Recorded logic and localisation checks |
+| [Push approval checklist](docs/tests/push-approval.md) | Local checks, CI gates, and manual QA |
 | [Credits](docs/credits.md) | AI assistance Disclosure|
 
 Final course deadline: **6 December 2026, 23:59 HKT**.
