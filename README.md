@@ -8,40 +8,35 @@ and is playable on the web, with an iOS version in preparation.
 
 # Landing Page
 <img width="2654" height="1428" alt="Screenshot 2026-12-03 130142" src="https://github.com/user-attachments/assets/f3d21033-3432-4d99-92b6-ac702e0e82db" />
+<br><br>
 
 The landing page introduces Pixel Paws as a playful browser game and sets its cozy tone with colorful cat-and-desk artwork. Visitors can explore the How to Play and Goodies sections to learn about the controls and collectible achievements. Prominent Play buttons take them directly from the introduction into the game.
 
 # Start Page
 <img width="2728" height="1398" alt="Screenshot 2026-12-03 130219" src="https://github.com/user-attachments/assets/49e16c0e-f4b3-407f-aaae-236f5eea5696" />
+<br><br>
 
 This is the in-game title screen, shown before a round begins. It presents the cat and desk scene alongside the Start button, with settings and achievements available from the same screen. The timer, score display, and play area introduce the interface players will use during a round.
 
 # Level 1
 <img width="2740" height="1442" alt="Screenshot 2026-12-03 130509" src="https://github.com/user-attachments/assets/62eb452b-5b43-4b90-8175-f4ad043b0461" />
+<br><br>
 
 Level 1 takes the cat to a study desk filled with everyday objects to knock over. Players move around the desk, line up swats, and use the on-screen controls or keyboard to chase targets. A timer and score display track progress as they try to clear the desk before time runs out.
 
 # Level 2
 <img width="2750" height="1464" alt="Screenshot 2026-12-03 130543" src="https://github.com/user-attachments/assets/090df005-a9f7-404f-b73b-9538041c7af9" />
+<br><br>
 
 Level 2, Kitchen Mischief, moves the game to a baking table surrounded by kitchen props, from mixing bowls and utensils to eggs and baked treats. Players guide the cat around the table and swat objects to topple them for points. The familiar timed round and score display return in a new themed setting with fresh objects to explore.
 
 # Level 3
 <img width="2754" height="1450" alt="Screenshot 2026-12-03 130641" src="https://github.com/user-attachments/assets/2b1666c3-1be6-4f37-b44b-e071c310ed47" />
+<br><br>
 
 Level 3, Christmas Cozy, places the play area in a warm holiday room decorated with a fireplace, tree, and seasonal details. Baubles, gifts, stockings, and other festive props give the cat plenty of things to push and knock over. Players use the same movement and swat controls to score points before the round timer expires.
 
-## Game Mechanics
 
-- **Movement and controls:** Drag the on-screen joystick to steer the cat; moving it beyond its base activates Dash, and releasing it stops the cat. On a keyboard, use WASD or the arrow keys to move, hold Shift to dash, press K to swat, and press Escape to pause. New players are shown a short Move, Dash, and Swat guide before their first round.
-- **Swatting:** Tap the on-screen Swat button or press K to strike in the direction the cat is facing or moving. Swats affect nearby objects in front of the cat, applying a physical impulse that can tip or launch them; a well-aimed strike can hit more than one target.
-- **Physics and scoring:** Props can be pushed by the cat and by other moving objects. Each target has a point value: tipping it earns half, and clearing it from the table earns the remaining half; sending it off without tipping earns its full value. Decorative scenery and loose fragments do not score as separate targets.
-- **Combos and stars:** Clear another target within two seconds of the previous fall to extend a combo. Later falls in the chain add increasing bonus points, up to 15 bonus points per target; dropping a protected object breaks the chain. At the end of a round, the score is converted into a zero-to-three-star rating using thresholds that vary by room.
-- **Round timer and pause:** Each round lasts 45 seconds of active play. The round ends when every scoring target is cleared or the timer expires; pausing stops the timer, and resuming continues with the remaining time. After a round, players can retry or restart, and successful clears can offer the next room.
-- **Protected objects:** Level 1 has no protected targets. In Level 2, dropping the glass measuring jug or mixing bowl deducts 50 points for each; in Level 3, dropping the snow globe or vintage lantern deducts 80 points for each. Each penalty applies once per object, and protected objects do not count toward clearing the room.
-- **Rooms and progression:** Play through the study desk, baking table, and Christmas room, each with its own props and score targets. Clearing the first two rooms offers a Next step in the campaign, while the third can be replayed; in the Christmas room, fire can also spread between nearby combustible props. Best scores, stars, and room-clear records are tracked separately for each room.
-- **Achievements:** Earn badges for specific play milestones: **First Mischief** for knocking one target off; **Paw Power** for swatting four different targets in a round; **Double Tap** for landing two swats that each hit at least two targets; **Clean Sweep** for clearing every target with three stars; **Lightning Paws** for clearing a room in 25 seconds or less; **Desk Dominoes** for a six-target fall combo; and **Repeat Offender** for knocking 75 targets off across completed rounds.
-- **Settings and saved progress:** The Look options change the game's visual palette, while separate Music and Sound Effects controls adjust or mute each audio channel. Best scores, campaign clears, stars, and unlocked achievements are saved locally on the device; there is no account or online leaderboard.
 
 ## Run and change
 
