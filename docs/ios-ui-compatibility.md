@@ -1,5 +1,7 @@
 # Achievement panel and result celebration
 
+> **Status update — 4 December 2026:** The 4 December [physical-device check](ios-device-check-2026-12-04.md) reports passing audio, achievements, three-level navigation, pause/restart, background return and saved progress on iPhone 18 Pro / iOS 27.2.1 / TestFlight **1.3.1 (2.0.1)**. Validation results below are historical results from the implementation stage. Detailed scenarios not listed in that device record are not individually confirmed by it.
+
 The achievement dialog now has an explicit height, derived from its artwork
 width, instead of relying solely on aspect-ratio with absolutely positioned
 children. A viewport-height fallback remains available before dynamic viewport
@@ -31,4 +33,4 @@ On a Mac, rebuild/sync the web assets into the iOS project, run it from Xcode,
 and verify on an iPhone: open the trophy, swipe badges in portrait and landscape,
 close/reopen the book, and earn three stars to check the result celebration.
 Repeat with Reduce Motion enabled and after restarting a round. Native build
-and physical-device verification remain outstanding.
+and physical-device verification were outstanding when this implementation note was written. The subsequent [4 December check](ios-device-check-2026-12-04.md) confirms achievements worked normally; it does not individually record each orientation, Reduce Motion or confetti scenario above.

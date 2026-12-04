@@ -1,5 +1,7 @@
 # Collision feedback
 
+> **Status update — 4 December 2026:** This document records the initial feedback integration and its historical validation. Audio is now bundled: see [audio credits](floor-audio-credits.txt), [sample sources](pop-audio-sources.json) and the [physical-device check](ios-device-check-2026-12-04.md). Android commands below refer to a scaffold; current delivered platforms are web and iOS only.
+
 ## Stack and boundaries
 
 The inspected app uses JavaScript ES modules, esbuild (`scripts/build.mjs`), Three.js r186 and `@dimforge/rapier3d-compat` 0.19.3. There is no Vite configuration, prior audio manager, particle library or orange obstacle outline in the active `src/app.js` game. `src/ui-gameplay/` is a separate UI prototype and is unchanged.
@@ -91,7 +93,7 @@ Studio/Gradle workflow; iOS sync requires the iOS platform and Xcode environment
 No native code edits are needed. Do not commit generated web output or native
 generated output.
 
-No lint or type-check scripts are configured. Unit/integration checks cover contact filtering, real Rapier impulses/rest/reset, existing scoring and swats, audio pooling/lifecycle, empty catalog discovery, and VFX/outline subscriptions. A Chromium mobile smoke check also exercised scene loading, Start, swat, pause/resume, empty catalog, and actual Web Audio unlock/playback/pooling/mute/disposal using an in-memory silent test buffer. No playable sound files are shipped, so final listening, codec and attenuation checks require licensed samples and an Android/iOS device.
+No lint or type-check scripts are configured. Unit/integration checks cover contact filtering, real Rapier impulses/rest/reset, existing scoring and swats, audio pooling/lifecycle, empty catalog discovery, and VFX/outline subscriptions. A Chromium mobile smoke check also exercised scene loading, Start, swat, pause/resume, empty catalog, and actual Web Audio unlock/playback/pooling/mute/disposal using an in-memory silent test buffer. At that stage, no playable sound files were shipped. Samples are now bundled, and subsequent [physical-device testing](ios-device-check-2026-12-04.md) confirms working iOS audio. Codec/attenuation combinations not individually recorded there remain outside that result.
 
 ## File inventory
 

@@ -1,5 +1,7 @@
 # Third-room interaction polish
 
+> **Status update — 4 December 2026:** Historical implementation and review snapshot; pending-review/device statements below refer to that stage. The subsequent [physical-device check](ios-device-check-2026-12-04.md) confirms the six checks listed there. It does not separately establish fire-specific listening, artistic approval, collision edge-case coverage or GPU/frame-time performance.
+
 Current local changes add floor-contact fracture for light string (2), snow globe (11) and lantern (17), reusing physical triangular shards with floor collision. These props keep the existing scoring IDs and protected-item penalties. Reset restores them and removes fragments.
 
 The fire prototype starts at the fireplace frontage (prop bounds reaching z < -2.6 in front of the fireplace, overlapping |x| < 1 and y < 1.15). After 0.7 seconds, flames can ignite a nearby combustible prop with 0.8 seconds of sustained proximity within a 0.12 m expanded collision envelope. Glass baubles, globe, lantern and metal bell do not ignite. Burning props retain rigid bodies and gradually darken rather than disappearing. Reset removes fire and restores source materials. No physical heat/fluid simulation is claimed.

@@ -69,6 +69,6 @@ The preview deliberately does not register its placeholder with the runner's cur
 
 `npm run build:mobile` runs the same build into `mobile-www/`, but uses the game
 page as `mobile-www/index.html`. Capacitor's `webDir` points to this directory,
-so both native platforms launch directly into the game. `npm run android:sync`
+so the iOS app launches directly into the game. Android sync support is inherited scaffold tooling; an Android game version has not been developed or delivered. `npm run android:sync`
 and `npm run ios:sync` build it before syncing; the normal `npm run build`
 continues to publish the landing page to `www/index.html` for the web build.

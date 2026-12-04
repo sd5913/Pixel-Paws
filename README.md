@@ -133,7 +133,7 @@ npm test
 npm run build
 ```
 
-The build includes asset validation. Test and review records: [Player feedback & iteration](docs/playtest-feedback.md) · [iOS and gameplay validation](docs/ios-gameplay-review.md).
+The build includes asset validation. Test and review records: [Player feedback & iteration](docs/playtest-feedback.md) · [4 December physical-device check & screen recording](docs/ios-device-check-2026-12-04.md) · [Earlier iOS and gameplay validation](docs/ios-gameplay-review.md).
 
 ## 07. Development Process
 

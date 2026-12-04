@@ -1,5 +1,7 @@
 # Cat collision envelope
 
+> **Status update — 4 December 2026:** Historical implementation and review snapshot; pending-review/device statements below refer to that stage. The subsequent [physical-device check](ios-device-check-2026-12-04.md) confirms the six checks listed there. It does not separately establish fire-specific listening, artistic approval, collision edge-case coverage or GPU/frame-time performance.
+
 The visible cat is scaled by 1.6, but the old upright boxes were only .42–.56 m tall and .42–.50 m across. The rendered cat reaches .64 m high and its tail extends .352 m behind its origin. Its displayed yaw changes independently of the rotation-locked physics body. This allowed visible head/tail overlap even when the smaller physics shapes did not intersect.
 
 All three levels now share a circular upright envelope covering the scaled source bounds at every heading, with a small predictive contact skin and soft CCD. Cat mass, movement speeds, finite-mass pushing and the visible source model are preserved. The desk surface uses the same support collision group as the other levels so the cat's locked vertical axis cannot snag on its own supporting table.

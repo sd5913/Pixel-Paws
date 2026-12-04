@@ -33,7 +33,7 @@ These results apply to this device, build and test session. They do not describe
 
 ## Screen Recording
 
-**Pending upload:** 
+**Screen recording uploaded by the tester:**
 
 https://github.com/user-attachments/assets/6efd2ebd-d20f-4923-a209-c66f84745c3b
 

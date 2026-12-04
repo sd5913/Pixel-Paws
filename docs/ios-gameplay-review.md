@@ -1,5 +1,7 @@
 # Combined iOS and gameplay fixes
 
+> **Status update — 4 December 2026:** The 4 December [physical-device check](ios-device-check-2026-12-04.md) reports passing audio, achievements, three-level navigation, pause/restart, background return and saved progress on iPhone 18 Pro / iOS 27.2.1 / TestFlight **1.3.1 (2.0.1)**. Validation results below are historical results from the implementation stage. Detailed scenarios not listed in that device record are not individually confirmed by it.
+
 This change combines the cat-collision work with the iOS audio repair and subsequent local fixes. The original cat model and source assets remain unchanged.
 
 - **Cat collisions:** one scaled envelope across all three levels, predictive contact protection, unchanged mass and movement speeds, clear random spawn space, and contact sounds that follow the collider skin. Details: `cat-collision-fix.md`.
@@ -20,4 +22,4 @@ This change combines the cat-collision work with the iOS audio repair and subseq
 - restarting from the final countdown with an active score/combo;
 - the settings/deadline race, captured input across rotation, paused time preservation, next-room navigation and final-room replay.
 
-The browser checks used controlled clocks and fixtures as well as the real room pages; they do not establish physical iPhone audio audibility or GPU behavior. macOS CI must compile the native changes. After review and merge into main, build a **new TestFlight version** and verify audio, fire, collisions, stars and pause/restart on an iPhone. Already installed builds cannot receive these native/source changes automatically.
+The browser checks used controlled clocks and fixtures as well as the real room pages; they do not establish physical iPhone audio audibility or GPU behavior. At that implementation stage, the next steps were native compilation and a new TestFlight build for device testing. The subsequent [4 December check](ios-device-check-2026-12-04.md) records the completed device checks; fire rendering, collision edge cases, star rendering and GPU performance are not individually documented there. Future native/source changes still require a newly packaged build; an installed build does not receive them automatically.

@@ -44,7 +44,7 @@ This document retrospectively records internal and external playtesting sessions
 
 **Result:** Audio, achievements, navigation across all three levels, pause/restart, return from background and saved progress all passed. No abnormalities were observed during these checks.
 
-**Evidence:** [Full physical-device check record](ios-device-check-2026-12-04.md). The tester will manually add the screen recording.
+**Evidence:** [Full physical-device check record](ios-device-check-2026-12-04.md). The tester has added the screen recording to that record.
 
 ## Reflection
 

@@ -1,5 +1,7 @@
 # Additional room UI and scoring
 
+> **Status update — 4 December 2026:** The protected-object rules below include the PR #53 HUD reminders. The Validation section records checks at the time of the earlier room-UI implementation, not the latest test count. See the [physical-device check](ios-device-check-2026-12-04.md) for subsequent iOS results.
+
 ## Protected-object rules
 
 Level one has no protected objects. Level two protects the glass measuring jug
@@ -13,7 +15,7 @@ star ratings. The updated level-two thresholds are 93 / 370 / 509; level-three
 thresholds are 165 / 660 / 1030. A new round/restart shows the actual models inside circular frames, with red
 penalty bubbles. The borderless overlay counts down five seconds and starts
 the round automatically; there is no confirmation button or extra countdown.
-Resuming does not repeat the warning. Gameplay does not display the warning.
+Resuming does not repeat the full-screen introduction. Following [PR #53](https://github.com/sd5913/Pixel-Paws/pull/53), Levels 2 and 3 display persistent protected-object thumbnails and penalty badges in the upper-right HUD during active play. The reminders are hidden during introductions, pauses and results; they return when active play resumes. Level 1 has no protected-object reminders.
 
 All rooms have a loading screen and retry state for load errors. Levels two and
 three show signed score popups at the affected object, bonus text on a combo,

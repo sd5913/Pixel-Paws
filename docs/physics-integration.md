@@ -1,5 +1,7 @@
 # Shared physics event integration
 
+> **Status update — 4 December 2026:** Historical implementation/handoff record. References below to 60-second rounds, the five-mug scene, fixed 10/20-point targets or absent combos describe that earlier stage. Current gameplay uses **45 active seconds**, three rooms, combos and room-specific targets/penalties. Use [current room UI and scoring](level-ui-scoring.md) and the [README](../README.md) for current rules; see the [physical-device check](ios-device-check-2026-12-04.md) for subsequent iOS checks.
+
 ## Source and ownership
 
 Fetched `origin/physics/rapier-integration` is at `ec940cb` (Adjust fallen event detection threshold), following `659de1c` (Complete reusable physics event API). The team's physics-world.js, physics-body.js, physics-events.js and event tests are reused directly. Selected files are integrated without merging the branch or replacing the game with its demo. Rapier uses ^0.19.3.

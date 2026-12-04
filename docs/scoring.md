@@ -1,5 +1,7 @@
 # Scoring and game logic
 
+> **Status update — 4 December 2026:** Historical implementation/handoff record. References below to 60-second rounds, the five-mug scene, fixed 10/20-point targets or absent combos describe that earlier stage. Current gameplay uses **45 active seconds**, three rooms, combos and room-specific targets/penalties. Use [current room UI and scoring](level-ui-scoring.md) and the [README](../README.md) for current rules; see the [physical-device check](ios-device-check-2026-12-04.md) for subsequent iOS checks.
+
 ## Current rules
 
 The team's updated rules replace the original size-tier proposal. All target types share the same scoring rules. Falling completes the target total regardless of its orientation:
