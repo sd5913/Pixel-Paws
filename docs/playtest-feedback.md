@@ -38,6 +38,14 @@ This document retrospectively records internal and external playtesting sessions
 
 **Status:** Implemented and merged on 3 December 2026.
 
+## 04. Final iOS Physical-Device Check — 4 December 2026
+
+**Tester and environment:** Shengnan Wu (Wynne), iPhone 18 Pro, iOS 27.2.1, TestFlight version **1.3.1 (2.0.1)**.
+
+**Result:** Audio, achievements, navigation across all three levels, pause/restart, return from background and saved progress all passed. No abnormalities were observed during these checks.
+
+**Evidence:** [Full physical-device check record](ios-device-check-2026-12-04.md). The tester will manually add the screen recording.
+
 ## Reflection
 
 These sessions informed our development priorities in three areas: environmental interactivity, cross-platform technical reliability, and usability. Internal testing revealed an opportunity to make environmental interactions more responsive, while external testing exposed a platform-specific audio issue and a usability issue related to memory and cognitive load. The team translated these observations into concrete changes, sought tutor guidance when necessary, and integrated improvements through pull requests.
