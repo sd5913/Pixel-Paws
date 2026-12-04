@@ -33,9 +33,14 @@ These results apply to this device, build and test session. They do not describe
 
 ## Screen Recording
 
-**Pending upload:** Wynne will manually add the screen recording from the physical-device test.
+**Pending upload:** 
 
-<!-- Replace the pending-upload sentence above with the uploaded recording or a link to it. -->
+https://github.com/user-attachments/assets/6efd2ebd-d20f-4923-a209-c66f84745c3b
+
+
+
+
+
 
 ## Related Records
 
